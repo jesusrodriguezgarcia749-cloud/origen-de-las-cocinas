@@ -459,6 +459,18 @@
           plugins: window.RevealNotes ? [RevealNotes] : []
         });
         if (window.PASOS) window.PASOS.activar(Reveal);
+        // Que nada quede fuera de pantalla: si el contenido de la diapositiva no cabe en 720 px, se reduce la letra hasta que quepa.
+        const ALTO = 700, ajustar = () => {
+          const sec = Reveal.getCurrentSlide(); if (!sec) return;
+          let f = parseFloat(sec.dataset.ajuste || '100');
+          sec.style.fontSize = f + '%';
+          for (let i = 0; i < 12 && sec.scrollHeight > ALTO && f > 55; i++) { f -= 5; sec.style.fontSize = f + '%'; }
+          sec.dataset.ajuste = f; Reveal.layout();
+        };
+        const luego = () => setTimeout(ajustar, 80);
+        ['ready', 'slidechanged', 'fragmentshown', 'resize'].forEach(ev => Reveal.on(ev, luego));
+        document.addEventListener('keyup', luego); document.addEventListener('click', luego);
+        luego();
         // Glosario: subraya las palabras del glosario en cada diapositiva y llena las «Palabras de hoy»
         if (P.glosario !== false) script(new URL("../js/glosario.js?v=2026111201", AQUI).href).then(() => window.GLOSARIO.listo).then(() => {
           document.querySelectorAll(".reveal .slides section").forEach(sec => { if (!sec.querySelector("section")) window.GLOSARIO.marcar(sec); });
