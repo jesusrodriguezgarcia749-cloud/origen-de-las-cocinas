@@ -55,6 +55,18 @@ $('#t-salir').addEventListener('click', async () => { await guardarYa(); try { s
 const claveLocal = () => sesion.anon ? 'miplato_invitado' : `miplato_${sesion.grupoId}_${sesion.alumnoId}`;
 const vacio = () => ({ platillo: '', respuestas: {}, pasos: {}, ir: {}, refs: { libro: true, lista: [], otras: '' }, entregado: {}, copia: {}, importado: null, final: { titulo: '', secciones: [] } });
 
+// El PIN tiene que ir tal como está en la ficha del alumno (número o texto). Si entró desde Tareas u otra página,
+// la sesión trae el PIN como texto y Firestore rechazaba el guardado («permission-denied»). Aquí se corrige.
+async function pinDeFicha() {
+  try {
+    const s = await getDoc(doc(db, 'grupos', sesion.grupoId, 'alumnos', sesion.alumnoId));
+    if (s.exists() && String(s.data().pin) === String(sesion.pin) && s.data().pin !== sesion.pin) {
+      sesion.pin = s.data().pin; try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesion)); } catch { /* */ }
+      return true;
+    }
+  } catch { /* sin conexión */ }
+  return false;
+}
 async function entrar() {
   $('#t-acceso').hidden = true; $('#t-app').hidden = false;
   $('#t-quien').textContent = sesion.anon ? 'invitado (sin cuenta)' : sesion.nombre;
@@ -63,6 +75,7 @@ async function entrar() {
   APERTURA = fechasApertura(curso);
   let local = null; try { local = JSON.parse(lsGet(claveLocal()) || 'null'); } catch { local = null; }
   let remoto = null;
+  if (!sesion.anon) await pinDeFicha();
   if (!sesion.anon) {
     try { const s = await getDoc(doc(db, 'grupos', sesion.grupoId, 'alumnos', sesion.alumnoId, 'investigacion', 'mi-plato')); if (s.exists()) remoto = s.data().datos || null; }
     catch { /* sin conexión: se usa la copia local */ }
@@ -125,6 +138,7 @@ async function guardarYa() {
     // No se perdió nada: sigue en este dispositivo. Se reintenta solo y se explica por qué falló.
     pendiente = true; clearTimeout(reintento); reintento = setTimeout(guardarYa, 20000);
     const cod = (e && e.code) || '';
+    if (cod === 'permission-denied' && !guardarYa._pin) { guardarYa._pin = true; if (await pinDeFicha()) { clearTimeout(reintento); return guardarYa(); } }
     const porque = cod === 'permission-denied'
       ? 'Tu cuenta no aceptó el guardado: quizá tu PIN o tu nombre cambiaron. Toca «Salir», vuelve a entrar con tu nombre y PIN, y se subirá solo.'
       : cod === 'resource-exhausted' ? 'Tu proyecto es demasiado grande para guardarse. Avísale a tu maestro.'
