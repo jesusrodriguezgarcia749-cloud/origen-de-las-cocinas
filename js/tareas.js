@@ -9,7 +9,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, FieldPath, collection, getDocs, query, orderBy, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { CUADRO_MM, CUADROS, PLATILLOS, TEMAS_TAREAS, TAREAS_DIG, califica, catalogoId, sugerirCuadro, MIN_PALABRAS_CELDA, INFLUENCIAS, sugerirInfluencias, ESPECIAS, subregionDe, sugerirEspecias, FUSION, sugerirFusion } from "./clase-datos.js?v=2026120301";
+import { CUADRO_MM, CUADROS, PLATILLOS, TEMAS_TAREAS, TAREAS_DIG, califica, catalogoId, sugerirCuadro, MIN_PALABRAS_CELDA, INFLUENCIAS, sugerirInfluencias, ESPECIAS, subregionDe, sugerirEspecias, FUSION, sugerirFusion } from "./clase-datos.js?v=2026120401";
 import { cierreDe, prorrogaDe, estaAbierta, reaperturaDe } from "./cierre-tareas.js?v=2026112702";
 import { DocITES } from "./docx-ites.js?v=2026111202";
 import { INGREDIENTES, CONTINENTES } from "./aporto-datos.js";
@@ -23,6 +23,7 @@ import { actArmaHangi } from "./arma-hangi.js?v=2026111001";
 import { FICHAS, sugerirFicha, palabrasF } from "./fichas-datos.js?v=2026111901";
 import { FUNCIONES, QUE_FUNCION, CORTES, QUE_CORTE, PUESTOS, QUE_PUESTO, EPOCAS_ESC, ANTES_DESPUES, PROTAGONISTAS, QUIEN_LO_HIZO } from "./tema4-datos.js?v=2026120301";
 import { wordTarea } from "./tarea-word.js?v=2026120301";
+import { EPOCAS_T1, QUE_EPOCA, RELIGIONES, QUE_RELIGION, CORRIENTES, QUE_CORRIENTE } from "./repaso-datos.js?v=2026120401";
 import { formacionDe, formaciones, formacionDeTarea, abiertas as inscAbiertas, equipoDe, equiposDe, tareasDeFormacion, enEquipo } from "./equipos.js";
 
 const db = getFirestore(initializeApp(firebaseConfig));
@@ -269,7 +270,7 @@ function ruta() {
     window.scrollTo({ top: 0 }); return;
   }
   JUEGO = a.tipo === 'practica' ? a.id : null; if (JUEGO) reportarJuego({ estado: 'menu', entroMs: Date.now() });
-  (a.tipo === 'practica' ? { aporto: actAporto, campeche: actCampeche, 'que-influencia': actQueInfluencia, 'platillos-america': actPlatillosAmerica, 'que-asia': actQueAsia, 'que-europa': actQueEuropa, 'vuelta-mundo': actVueltaMundo, 'arma-hangi': c => actArmaHangi(c, sesion && sesion.nombre), 'que-funcion': actQueFuncion, 'que-corte': actQueCorte, brigada: actBrigada, 'antes-despues': actAntesDespues, 'quien-lo-hizo': actQuienLoHizo }[a.id] : { cuadro: c => actCuadro(c, a), desarma: actDesarma, influencias: actInfluencias, especias: actEspecias, recado: actRecado, fusion: actFusion, ficha: c => actFicha(c, a) }[a.tipo])($('#cl-cuerpo'));
+  (a.tipo === 'practica' ? { aporto: actAporto, campeche: actCampeche, 'que-influencia': actQueInfluencia, 'platillos-america': actPlatillosAmerica, 'que-asia': actQueAsia, 'que-europa': actQueEuropa, 'vuelta-mundo': actVueltaMundo, 'arma-hangi': c => actArmaHangi(c, sesion && sesion.nombre), 'que-funcion': actQueFuncion, 'que-corte': actQueCorte, brigada: actBrigada, 'antes-despues': actAntesDespues, 'quien-lo-hizo': actQuienLoHizo, 'que-epoca': actQueEpoca, 'que-religion': actQueReligion, 'que-corriente': actQueCorriente }[a.id] : { cuadro: c => actCuadro(c, a), desarma: actDesarma, influencias: actInfluencias, especias: actEspecias, recado: actRecado, fusion: actFusion, ficha: c => actFicha(c, a) }[a.tipo])($('#cl-cuerpo'));
   window.scrollTo({ top: 0 });
 }
 // El QR de un equipo abre tareas.html#unir-CODIGO (vía unir.html): entra, se une y va a su tarea.
@@ -1185,6 +1186,32 @@ function actQuienLoHizo(cont) {
     intro: 'El cierre del libro: la cocina se vuelve profesión. Aparece un logro o un dato: <b>¿quién lo hizo?</b> Escoffier, Le Cordon Bleu, Julia Child, Anthony Bourdain, la UNESCO o Paul Bocuse.',
     niveles: [{ id: 'basico', n: 'Básico', ico: '🌱', preg: 12, desc: 'Lo esencial de cada protagonista.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 20, desc: 'Todo, con los detalles finos para el Examen Final.', filtro: () => true }],
     estudiarBoton: 'Estudiar a los protagonistas de 4.5', estudiarIntro: 'Cada protagonista de la cocina profesional con sus datos del juego.',
+  });
+}
+
+// ---------- Repaso para el Examen Final: juegos de los Temas 1 y 2
+function actQueEpoca(cont) {
+  juegoOpciones(cont, {
+    clave: 'queepoca', items: QUE_EPOCA, opciones: EPOCAS_T1, que: '',
+    intro: 'El repaso del <b>Tema 1</b>: la historia de la cocina, de las tablillas de Mesopotamia a las cocinas actuales. Aparece un libro, un personaje o un invento: <b>¿en qué época fue?</b>',
+    niveles: [{ id: 'basico', n: 'Básico', ico: '🌱', preg: 12, desc: 'Lo más importante de cada época.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 20, desc: 'Todo, con los detalles finos para el Examen Final.', filtro: () => true }],
+    estudiarBoton: 'Estudiar las épocas del Tema 1', estudiarIntro: 'Cada época con sus libros, personajes y datos del juego.',
+  });
+}
+function actQueReligion(cont) {
+  juegoOpciones(cont, {
+    clave: 'quereligion', items: QUE_RELIGION, opciones: RELIGIONES, que: '',
+    intro: 'El repaso del <b>Tema 2.3</b>: la religión y la comida. Aparece una norma, un ayuno o una costumbre: <b>¿qué religión lo manda?</b>',
+    niveles: [{ id: 'basico', n: 'Básico', ico: '🌱', preg: 11, desc: 'Lo esencial de cada religión.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 20, desc: 'Todo, con los detalles finos para el Examen Final.', filtro: () => true }],
+    estudiarBoton: 'Estudiar las religiones y la comida', estudiarIntro: 'Cada religión con sus normas, ayunos y datos del juego.',
+  });
+}
+function actQueCorriente(cont) {
+  juegoOpciones(cont, {
+    clave: 'quecorriente', items: QUE_CORRIENTE, opciones: CORRIENTES, que: '',
+    intro: 'El repaso del <b>Tema 2.4</b> (y de las cocinas actuales del 1.6): cada corriente nace como reacción a la anterior. Aparece un chef, un manifiesto o una idea: <b>¿qué corriente es?</b>',
+    niveles: [{ id: 'basico', n: 'Básico', ico: '🌱', preg: 12, desc: 'Lo esencial de cada corriente.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 19, desc: 'Todo, con los detalles finos para el Examen Final.', filtro: () => true }],
+    estudiarBoton: 'Estudiar las corrientes', estudiarIntro: 'Cada corriente con sus chefs, manifiestos y datos del juego.',
   });
 }
 

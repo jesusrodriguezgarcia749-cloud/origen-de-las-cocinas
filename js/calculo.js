@@ -14,7 +14,7 @@
 //     El Proyecto se acumula en tres entregas:
 //       Entrega 1 (durante Parcial 1)        -> 15 de los 40 puntos
 //       Entrega 2 (durante Parcial 2)        -> 15 de los 40 puntos
-//       Entrega final (exposicion individual, 4 dic) -> 10 de los 40 puntos
+//       Entrega final (preguntas 21 a 23 por escrito, 10 dic; sin exposición) -> 10 de los 40 puntos
 //   Cuatrimestre: Parcial 1 (25%) + Parcial 2 (25%) + Final (50%)
 //
 // IMPORTANTE -- como se califican las TAREAS:
@@ -50,7 +50,7 @@ export const TOPES_PROYECTO = { entrega1: 15, entrega2: 15, entregaFinal: 10 };
 export const NOMBRES_ENTREGA_PROYECTO = {
   entrega1: 'Entrega 1 (Parcial 1)',
   entrega2: 'Entrega 2 (Parcial 2)',
-  entregaFinal: 'Entrega final (exposición individual)',
+  entregaFinal: 'Entrega final (preguntas 21 a 23 por escrito)',
 };
 
 // Meta de participaciones por parcial para llegar al tope de 25 pts.

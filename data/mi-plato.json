@@ -31,8 +31,8 @@
   "entregaFinal": {
    "nombre": "Entrega final · Preguntas 21 a 23",
    "corto": "Entrega final",
-   "fecha": "Jueves 10 de diciembre, hasta las 23:59 (la exposición es el viernes 4)",
-   "req": "Las preguntas 21 a 23. El Word sale con tu ficha completa (1 a 23). Tu exposición de 2 a 3 minutos es en clase el viernes 4 de diciembre.",
+   "fecha": "Jueves 10 de diciembre, hasta las 23:59",
+   "req": "Las preguntas 21 a 23. El Word sale con tu ficha completa (1 a 23). Ya no hay exposición: se califica lo que entregas por escrito.",
    "hasta": 23,
    "minRefs": 3,
    "entregar": true,

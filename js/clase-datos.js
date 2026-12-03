@@ -269,6 +269,11 @@ export const TEMAS_TAREAS = [
     { id: 'antes-despues', tipo: 'practica', icono: '⏳', nombre: '¿Antes, durante o después de Escoffier?', modo: 'Juego intermedio · 5 min', desc: 'Del Topkapi al Bocuse d\'Or: ¿cada hecho del Tema 4 pasó antes de Escoffier, en su época o después?' },
     { id: 'quien-lo-hizo', tipo: 'practica', icono: '🏆', nombre: '¿Quién lo hizo?', modo: 'Juego de salida · 5 min', desc: 'Escoffier, Le Cordon Bleu, Julia Child, Anthony Bourdain, la UNESCO o Paul Bocuse: el cierre del libro y repaso para el Examen Final.' },
   ] },
+  { tema: '1 a 4', titulo: 'Repaso para el Examen Final', fecha: '2026-12-04', fechaTexto: 'Vie 4 de diciembre', acts: [
+    { id: 'que-epoca', tipo: 'practica', icono: '🏺', nombre: '¿En qué época de la cocina?', modo: 'Juego de repaso · Tema 1', desc: 'Del garum de Roma a las esferificaciones de El Bulli: ¿en qué época pasó cada cosa?' },
+    { id: 'que-religion', tipo: 'practica', icono: '🕊️', nombre: '¿Qué religión lo manda?', modo: 'Juego de repaso · Tema 2', desc: 'Kashrut, halal, Cuaresma, ahimsa, langar o dieta Ital: ¿de qué tradición es cada norma?' },
+    { id: 'que-corriente', tipo: 'practica', icono: '🧭', nombre: '¿Qué corriente es?', modo: 'Juego de repaso · Tema 2', desc: 'Nouvelle cuisine, fusión, molecular, New Nordic, Slow Food o veganismo: ¿a qué corriente pertenece?' },
+  ] },
 ];
 export const TAREAS_DIG = Object.fromEntries(TEMAS_TAREAS.flatMap(t => t.acts.map(a => [a.id, { ...a, tema: t.tema, titulo: t.titulo, fecha: t.fecha, fechaTexto: t.fechaTexto }])));
 export const califica = a => a && ['atlas', 'cuadro', 'desarma', 'influencias', 'especias', 'recado', 'fusion', 'ficha'].includes(a.tipo);

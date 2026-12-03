@@ -505,15 +505,15 @@
    "docente": [
     "Juego de entrada «¿Quién es quién en la brigada?» y diapositivas paso a paso: Escoffier y los puestos de la brigada, escuelas culinarias, mujeres en la cocina, televisión, UNESCO y Bocuse d'Or.",
     "Video-foro breve sobre la profesionalización de la cocina y juego intermedio «¿Antes, durante o después de Escoffier?».",
-    "Presentación de la exposición final individual (indicaciones y rúbrica) y juego de salida «¿Quién lo hizo?»."
+    "Indicaciones de la entrega final por escrito (preguntas 21 a 23, sin exposición) y juego de salida «¿Quién lo hizo?»."
    ],
    "independiente": [
-    "Elegir y preparar el material de apoyo para exponer individualmente el 4 de diciembre."
+    "Avanzar las preguntas 21 a 23 de Mi Plato, Mi Historia (entrega final por escrito)."
    ],
    "proyecto": [
     "Pregunta 21: ¿los ingredientes originales de mi platillo siguen siendo igual de accesibles o sustentables de producir hoy que hace 100+ años?",
     "Pregunta 22: si tuviera que servir este platillo hoy en un restaurante, ¿qué le cambiaría sin perder su esencia histórica?",
-    "Pregunta 23 (reflexión final): ¿qué aprendí investigando mi platillo que no sabía al principio del cuatrimestre? Pulir la ficha y el material de apoyo para exponerla el 4 de diciembre."
+    "Pregunta 23 (reflexión final): ¿qué aprendí investigando mi platillo que no sabía al principio del cuatrimestre?"
    ],
    "evaluacion": [],
    "subtemas": [
@@ -522,21 +522,23 @@
   },
   {
    "n": 21,
-   "horas": 3,
-   "fecha": "2026-12-10",
-   "fechaTexto": "Jue 10 de diciembre",
+   "horas": 2,
+   "fecha": "2026-12-04",
+   "fechaTexto": "Vie 4 de diciembre",
    "tema": "Tema 4 · Cierre y actividad final",
-   "titulo": "Repaso general para Examen Final",
+   "titulo": "Repaso general para el Examen Final",
    "docente": [
-    "Repaso general dirigido de los 4 temas (preguntas relámpago por equipos).",
-    "Resolución de dudas finales."
+    "Juegos de repaso en la plataforma de los cuatro temas: «¿En qué época de la cocina?», «¿Qué religión lo manda?», «¿Qué corriente es?», «Vuelta al mundo» y «¿Qué corte es?».",
+    "El curso completo en un diagrama paso a paso y rondas de preguntas relámpago por equipos.",
+    "Cómo es el Examen Final y dudas finales."
    ],
    "independiente": [
-    "Repaso individual con la Cronología general y el Glosario."
+    "Repaso individual con los juegos de la plataforma, la Cronología general y el Glosario.",
+    "Terminar las preguntas 21 a 23 de Mi Plato, Mi Historia (hasta el jueves 10 de diciembre)."
    ],
    "proyecto": [],
    "evaluacion": [
-    "Participación (juego de repaso)"
+    "Participación (juegos y rondas de repaso)"
    ],
    "subtemas": []
   }
@@ -592,11 +594,18 @@
    "detalle": "Ficha completa con las preguntas 1 a 20, en la plataforma hasta las 23:59 (se recorrió una semana para que no coincida con los exámenes). Vale 15 de los 40 puntos del proyecto."
   },
   {
+   "tipo": "examen",
+   "fecha": "2026-12-09",
+   "titulo": "Examen Final",
+   "fechaTexto": "Miércoles 9 de diciembre, de 10:00 a 12:00 horas",
+   "detalle": "Examen escrito que integra los cuatro temas del curso."
+  },
+  {
    "tipo": "entrega",
-   "fecha": "2026-12-04",
-   "titulo": "Exposición final del proyecto «Mi Plato, Mi Historia»",
-   "fechaTexto": "Viernes 4 de diciembre",
-   "detalle": "Exposición individual de 2 a 3 minutos ante el grupo. Las preguntas 21 a 23 se entregan por escrito en la plataforma hasta el jueves 10 de diciembre. Vale 10 de los 40 puntos del proyecto."
+   "fecha": "2026-12-10",
+   "titulo": "Entrega final del proyecto «Mi Plato, Mi Historia»",
+   "fechaTexto": "Jueves 10 de diciembre",
+   "detalle": "Las preguntas 21 a 23, por escrito en la plataforma, hasta las 23:59. Ya no hay exposición. Vale 10 de los 40 puntos del proyecto."
   },
   {
    "tipo": "aviso",
@@ -604,13 +613,6 @@
    "titulo": "Fin de cuatrimestre",
    "fechaTexto": "Viernes 11 de diciembre",
    "detalle": "Entrega de calificaciones acumuladas del parcial y del curso. Espacio para tu retroalimentación sobre la materia."
-  },
-  {
-   "tipo": "examen",
-   "fecha": "2026-12-09",
-   "titulo": "Examen Final",
-   "fechaTexto": "Miércoles 9 de diciembre, de 10:00 a 12:00 horas",
-   "detalle": "Examen escrito que integra los cuatro temas del curso."
   }
  ],
  "proyecto": {
@@ -668,12 +670,12 @@
    },
    {
     "clave": "entregaFinal",
-    "nombre": "Entrega final · Exposición individual",
-    "fecha": "2026-12-04",
-    "fechaTexto": "Viernes 4 de diciembre",
+    "nombre": "Entrega final · Preguntas 21 a 23 por escrito",
+    "fecha": "2026-12-10",
+    "fechaTexto": "Jueves 10 de diciembre, hasta las 23:59",
     "puntos": 10,
     "temas": "Curso completo",
-    "requisito": "Expón ante el grupo el viernes 4 de diciembre, en 2 a 3 minutos, de dónde viene tu platillo, qué rutas lo explican y qué aprendiste investigándolo. Las preguntas 21 a 23 se entregan por escrito hasta el jueves 10 de diciembre.",
+    "requisito": "Responde por escrito en la plataforma las preguntas 21 a 23 y entrega tu ficha completa (1 a 23) hasta el jueves 10 de diciembre a las 23:59. Ya no hay exposición.",
     "preguntas": [
      "¿los ingredientes originales de mi platillo siguen siendo igual de accesibles o sustentables de producir hoy que hace 100+ años?",
      "si tuviera que servir este platillo hoy en un restaurante, ¿qué le cambiaría sin perder su esencia histórica?",
@@ -825,14 +827,14 @@
    ]
   },
   {
-   "id": "exposicion-final",
-   "nombre": "Exposición final del proyecto",
+   "id": "entrega-final",
+   "nombre": "Entrega final del proyecto (preguntas 21 a 23)",
    "criterios": [
     [
-     "Dominio de su platillo",
-     "Explica origen, técnica, rutas y significado sin leer.",
-     "Explica, pero se apoya mucho en notas.",
-     "Lee o no domina su tema."
+     "Respuestas completas",
+     "Responde las preguntas 21 a 23 con ideas propias y desarrolladas.",
+     "Responde, pero de forma breve o general.",
+     "Falta alguna respuesta."
     ],
     [
      "Uso del curso",
@@ -842,15 +844,15 @@
     ],
     [
      "Reflexión final",
-     "Comparte con claridad qué aprendió que no sabía al inicio.",
+     "Explica con claridad qué aprendió que no sabía al inicio.",
      "La reflexión es breve o general.",
      "No hay reflexión."
     ],
     [
-     "Tiempo y material de apoyo",
-     "Respeta los 2 a 3 minutos y su material es claro.",
-     "Se excede o el material es pobre.",
-     "Sin material o muy fuera de tiempo."
+     "Fuentes y presentación",
+     "Cita sus fuentes en APA y entrega la ficha completa (1 a 23) sin errores de ortografía.",
+     "Fuentes incompletas o algunos errores.",
+     "Sin fuentes o con muchos errores."
     ]
    ]
   },
