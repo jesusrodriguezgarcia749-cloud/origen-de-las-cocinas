@@ -24,6 +24,21 @@ export function textosDe(T, D, ent) {
   const hasta = hastaDe(D, ent), r = T.respuestas || {};
   return D.preguntas.filter(p => p.n <= hasta).map(p => [p.n, r[p.n] || '']);
 }
+// Párrafos para el Word: los renglones cortados a la mitad de una oración (al pegar desde PDF, WhatsApp o
+// con Enter de más) se vuelven a unir, para que APA no deje renglones sueltos con sangría y espacio doble extra.
+export function parrafosDe(t) {
+  const L = String(t || '').split(/\r?\n/).map(x => x.replace(/\s+/g, ' ').trim());
+  const out = []; let blanco = true;
+  for (const x of L) {
+    if (!x) { blanco = true; continue; }
+    const prev = out[out.length - 1];
+    const sigue = prev !== undefined && (!/[.!?:;»”")\]]$/.test(prev) || /^[a-záéíóúñü,;.)(]/.test(x));
+    if (sigue && !(blanco && /[.!?]$/.test(prev))) out[out.length - 1] = prev + (/-$/.test(prev) && /^[a-záéíóúñ]/.test(x) ? '' : ' ') + x;
+    else out.push(x);
+    blanco = false;
+  }
+  return out;
+}
 // Trabajo final: el ensayo completo, sin preguntas, en secciones (T.final.secciones[i]).
 export const FINAL = 'trabajoFinal';
 export function seccionesFinal(T, D) {
@@ -72,7 +87,7 @@ export async function wordMiPlato(T, D, ent, nombre, { soloBlob = false } = {}) 
       titulo: tituloFinal(T), autor: nombre || '',
       programa: 'Licenciatura en Artes Culinarias y Negocios Gastronómicos', institucion: 'ITES René Descartes',
       curso: 'Origen de las Cocinas', docente: 'Mtro. Jesús Rodríguez García',
-      secciones: seccionesFinal(T, D).map(x => ({ titulo: x.titulo, parrafos: x.texto.split(/\n+/).filter(t => t.trim()) })),
+      secciones: seccionesFinal(T, D).map(x => ({ titulo: x.titulo, parrafos: parrafosDe(x.texto) })),
       referencias: refs.length ? refs : ['Agrega aquí tus referencias en APA 7, en orden alfabético y con sangría francesa.'],
       archivo: `Mi_Plato_Mi_Historia_${D.trabajoFinal.archivo}_${slugArchivo(nombre || 'borrador')}`,
       soloBlob,
@@ -84,7 +99,7 @@ export async function wordMiPlato(T, D, ent, nombre, { soloBlob = false } = {}) 
     autor: nombre || '',
     programa: 'Licenciatura en Artes Culinarias y Negocios Gastronómicos', institucion: 'ITES René Descartes',
     curso: 'Origen de las Cocinas', docente: 'Mtro. Jesús Rodríguez García',
-    secciones: textosDe(T, D, ent).map(([n, t]) => ({ titulo: `${n}. ${((D.preguntas.find(p => p.n === n) || {}).texto || '').replace(/\s*\p{Extended_Pictographic}\uFE0F?/gu, '')}`, parrafos: String(t).split(/\n+/) })),
+    secciones: textosDe(T, D, ent).map(([n, t]) => ({ titulo: `${n}. ${((D.preguntas.find(p => p.n === n) || {}).texto || '').replace(/\s*\p{Extended_Pictographic}\uFE0F?/gu, '')}`, parrafos: parrafosDe(t) })),
     referencias: refs.length ? refs : ['Agrega aquí tus referencias en APA 7, en orden alfabético y con sangría francesa.'],
     archivo: `Mi_Plato_Mi_Historia_${E.archivo}_${slugArchivo(nombre || 'borrador')}`,
     soloBlob,

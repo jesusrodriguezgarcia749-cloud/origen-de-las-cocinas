@@ -6,7 +6,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { palabras, tieneCita, numsDe, refsDe, estadoEntrega, huella, gramas, porcentajeCopia, fechasApertura, wordMiPlato, ORDEN, FINAL, seccionesFinal, tituloFinal } from "./mi-plato-word.js?v=2026120301";
+import { palabras, tieneCita, numsDe, refsDe, estadoEntrega, huella, gramas, porcentajeCopia, fechasApertura, wordMiPlato, ORDEN, FINAL, seccionesFinal, tituloFinal, parrafosDe } from "./mi-plato-word.js?v=2026120302";
 import { leerArchivo, parrafosTexto, acomodar } from "./leer-entrega.js?v=2026112601";
 
 const db = getFirestore(initializeApp(firebaseConfig));
@@ -462,7 +462,7 @@ function pintarFinal(ent, cuerpo, ir) {
 }
 
 // ======================================================= Trabajo final: el ensayo completo, sin preguntas
-const sinPreguntas = t => String(t || '').split(/\n+/).map(x => x.trim()).filter(x => x && !/^\d{1,2}\.\s*¿/.test(x)).join('\n\n');
+const sinPreguntas = t => parrafosDe(t).filter(x => !/^\d{1,2}\.\s*¿/.test(x) && !/^¿[^?]{8,}\?$/.test(x)).join('\n\n');
 function pintarTrabajoFinal() {
   const F = D.trabajoFinal, S = F.secciones;
   T.final.secciones = S.map((_, i) => T.final.secciones[i] || '');
