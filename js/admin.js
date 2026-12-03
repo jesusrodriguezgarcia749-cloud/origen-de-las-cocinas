@@ -1586,7 +1586,7 @@ let CT_MP = null;
 async function ctReunirProyecto(c) {
   if (!CT_MP || CT_MP.g !== grupoActivo) {
     const filas = await Promise.all(alumnosCache.map(async al => {
-      let d = null; try { const s = await getDoc(doc(db, 'grupos', grupoActivo, 'alumnos', al.id, 'investigacion', 'mi-plato')); d = s.exists() ? s.data() : null; } catch { /* */ }
+      let d = null; try { const s = await getDoc(doc(db, 'grupos', grupoActivo, 'alumnos', al.id, 'atlas', 'tarea-mi-plato')); d = s.exists() ? s.data() : null; } catch { /* */ }
       const cal = {}; await Promise.all(ENTREGAS_PROYECTO.map(async k => { try { const s = await getDoc(doc(db, 'grupos', grupoActivo, 'alumnos', al.id, 'proyecto', k)); cal[k] = s.exists() ? s.data() : {}; } catch { cal[k] = {}; } }));
       return { al, d, cal };
     }));
@@ -1869,7 +1869,7 @@ async function cargarAvanceMiPlato() {
   try { MP_DATA = MP_DATA || await fetch('data/mi-plato.json?v=2026120301').then(r => r.json()); } catch { cont.innerHTML = '<p class="empty-inline">No se pudo cargar el taller.</p>'; return; }
   const D = MP_DATA, tot = Object.fromEntries(ORDEN_MP.map(k => [k, numsMiPlato(D, k).length]));
   const filas = await Promise.all(alumnosCache.map(async a => {
-    try { const s = await getDoc(doc(db, 'grupos', grupoActivo, 'alumnos', a.id, 'investigacion', 'mi-plato')); return [a, s.exists() ? s.data() : null]; }
+    try { const s = await getDoc(doc(db, 'grupos', grupoActivo, 'alumnos', a.id, 'atlas', 'tarea-mi-plato')); return [a, s.exists() ? s.data() : null]; }
     catch { return [a, null]; }
   }));
   const fecha = t => t && t.toDate ? t.toDate().toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';

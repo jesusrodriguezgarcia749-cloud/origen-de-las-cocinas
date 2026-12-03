@@ -2,7 +2,7 @@
 // El alumno entra con grupo, nombre y PIN y escribe su ficha pregunta por pregunta: primero
 // contesta los puntos de «Ahora hazla tuya» y la plataforma los junta en su respuesta, que él corrige.
 // Puede subir el Word de su Entrega 1 y la plataforma acomoda cada respuesta en su pregunta.
-// Todo se guarda solo en grupos/{grupo}/alumnos/{alumno}/investigacion/mi-plato (y una copia en el navegador).
+// Todo se guarda solo en grupos/{grupo}/alumnos/{alumno}/atlas/tarea-mi-plato (la regla publicada de «atlas/tarea-…» ya lo permite) (y una copia en el navegador).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
@@ -77,7 +77,7 @@ async function entrar() {
   let remoto = null;
   if (!sesion.anon) await pinDeFicha();
   if (!sesion.anon) {
-    try { const s = await getDoc(doc(db, 'grupos', sesion.grupoId, 'alumnos', sesion.alumnoId, 'investigacion', 'mi-plato')); if (s.exists()) remoto = s.data().datos || null; }
+    try { const s = await getDoc(doc(db, 'grupos', sesion.grupoId, 'alumnos', sesion.alumnoId, 'atlas', 'tarea-mi-plato')); if (s.exists()) remoto = s.data().datos || null; }
     catch { /* sin conexión: se usa la copia local */ }
   }
   const t = x => (x && x._t) || 0;
@@ -129,7 +129,7 @@ async function guardarYa() {
     const limpio = JSON.parse(JSON.stringify(T, (k, v) => (Array.isArray(v) ? v.map(x => (Array.isArray(x) ? x.join('\n') : x)) : v)));
     const tam = JSON.stringify(limpio).length;
     if (tam > 900000) throw Object.assign(new Error(`El proyecto pesa ${Math.round(tam / 1024)} KB`), { code: 'resource-exhausted' });
-    await setDoc(doc(db, 'grupos', sesion.grupoId, 'alumnos', sesion.alumnoId, 'investigacion', 'mi-plato'), {
+    await setDoc(doc(db, 'grupos', sesion.grupoId, 'alumnos', sesion.alumnoId, 'atlas', 'tarea-mi-plato'), {
       pinVerificado: sesion.pin, nombre: sesion.nombre, datos: limpio, platillo: T.platillo || '', avance: avance(), actualizado: serverTimestamp()
     });
     estado('Guardado en tu cuenta ✓', 'ok');

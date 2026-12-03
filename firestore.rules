@@ -89,7 +89,8 @@ service cloud.firestore {
           allow create, update: if (docId == 'mi-atlas' || docId.matches('tarea-[a-z0-9-]+'))
             && request.resource.data.pinVerificado == get(/databases/$(database)/documents/grupos/$(grupoId)/alumnos/$(alumnoId)).data.pin;
         }
-        // Taller de Mi Plato: el alumno guarda y actualiza su propia ficha
+        // Taller de Mi Plato: desde el 3 de diciembre se guarda en atlas/tarea-mi-plato (regla de arriba).
+        // Este bloque queda por compatibilidad. Antes: el alumno guarda y actualiza su propia ficha
         // (solo el documento «mi-plato») y debe enviar su PIN correcto.
         match /investigacion/{docId} {
           allow create, update: if docId == 'mi-plato'
