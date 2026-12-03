@@ -77,3 +77,102 @@ export const QUE_CORTE = [
   { q: 'Cacao espumoso en copas de oro y pescado fresco del Golfo traído por corredores', e: '🍫', c: 'mexico', x: 'El tributo de todo el imperio llegaba a la mesa del tlatoani.', niv: 2 },
   { q: 'Menús escritos en francés en el Castillo de Chapultepec (1864-1867)', e: '🏰', c: 'mexico', x: 'Maximiliano y Carlota trajeron a México el protocolo de las cortes europeas.', niv: 1 },
 ];
+
+// ===================== 4.5 La cocina profesional · tres juegos de la sesión del jueves 3 de diciembre
+// Juego de entrada · ¿Quién es quién en la brigada? (activa lo que ya saben de cocina antes del tema)
+export const PUESTOS = [
+  ['chef', 'Chef y sous-chef', '#16213A'],
+  ['saucier', 'Saucier · salsas', '#A63D2F'],
+  ['poissonnier', 'Poissonnier · pescados', '#2E6FA8'],
+  ['rotisseur', 'Rôtisseur · asados', '#8C6A2E'],
+  ['entremetier', 'Entremetier · verduras y sopas', '#3F7A4F'],
+  ['garde', 'Garde-manger · cocina fría', '#4F5868'],
+  ['patissier', 'Pâtissier · repostería', '#6B3E75'],
+];
+export const QUE_PUESTO = [
+  { q: 'Decide el menú, hace los pedidos y responde por toda la cocina', e: '👨‍🍳', c: 'chef', x: 'Es el chef de cocina (chef de cuisine): dirige y coordina, no tiene una estación propia.', niv: 1 },
+  { q: 'Toma el mando cuando el jefe no está y supervisa a los jefes de partida', e: '📋', c: 'chef', x: 'Es el sous-chef, el segundo al mando: «sous» quiere decir «debajo de».', niv: 1 },
+  { q: 'En el pase revisa cada plato antes de que salga al comedor', e: '👀', c: 'chef', x: 'El pase lo controla el chef o el sous-chef: es el último filtro de calidad del servicio.', niv: 2 },
+  { q: 'Canta las comandas en voz alta y la cocina responde «¡Oui, chef!»', e: '📣', c: 'chef', x: 'Las comandas las canta quien dirige el servicio. Responder en voz alta confirma que la orden se escuchó.', niv: 2 },
+  { q: 'Prepara la demi-glace y la salsa holandesa', e: '🥣', c: 'saucier', x: 'Las salsas eran el puesto de más prestigio de la brigada clásica: el saucier.', niv: 1 },
+  { q: 'Saltea la carne en la sartén y monta su salsa al momento', e: '🍳', c: 'saucier', x: 'En la brigada clásica, el saucier también se encarga de los salteados y de su salsa.', niv: 2 },
+  { q: 'Reduce los fondos oscuros durante horas para concentrar su sabor', e: '⏳', c: 'saucier', x: 'Los fondos son la base de las salsas: por eso son terreno del saucier.', niv: 2 },
+  { q: 'Limpia, porciona y cocina el pescado del día', e: '🐟', c: 'poissonnier', x: 'El poissonnier (de «poisson», pescado) se encarga de pescados y mariscos.', niv: 1 },
+  { q: 'Prepara el pulpo y los camarones del menú', e: '🦐', c: 'poissonnier', x: 'Los mariscos también son del poissonnier.', niv: 1 },
+  { q: 'Hace el fumet, el fondo de espinas y cabezas de pescado', e: '🫕', c: 'poissonnier', x: 'El fondo de pescado lo prepara quien trabaja el pescado: el poissonnier.', niv: 2 },
+  { q: 'Asa una pieza de res en el horno y la baña con sus propios jugos', e: '🍖', c: 'rotisseur', x: 'El rôtisseur (de «rôtir», asar) se encarga de los asados.', niv: 1 },
+  { q: 'Controla la parrilla y el punto de cada corte', e: '🔥', c: 'rotisseur', x: 'En cocinas muy grandes hay un grillardin solo para la parrilla; en las demás lo cubre el rôtisseur.', niv: 1 },
+  { q: 'Fríe las papas a la francesa', e: '🍟', c: 'rotisseur', x: 'En la brigada clásica las frituras quedaban con el rôtisseur, o con un friturier en las cocinas más grandes.', niv: 2 },
+  { q: 'Cocina las verduras y las guarniciones de cada plato', e: '🥕', c: 'entremetier', x: 'El entremetier se encarga de verduras y guarniciones: lo que acompaña al plato fuerte.', niv: 1 },
+  { q: 'Prepara la sopa del día', e: '🍲', c: 'entremetier', x: 'Las sopas son del entremetier (en cocinas muy grandes, de un potager).', niv: 1 },
+  { q: 'Hace los huevos y el arroz de guarnición', e: '🥚', c: 'entremetier', x: 'Huevos, arroces y pastas de guarnición también son del entremetier.', niv: 2 },
+  { q: 'Prepara ensaladas, terrinas y patés fríos', e: '🥗', c: 'garde', x: 'El garde-manger es la cocina fría. Su nombre quiere decir «el que guarda la comida»: nació en la despensa.', niv: 1 },
+  { q: 'Monta la tabla de embutidos y quesos', e: '🧀', c: 'garde', x: 'La charcutería y los quesos son de la cocina fría: garde-manger.', niv: 2 },
+  { q: 'Recibe la carne cruda, la porciona y la guarda en la cámara fría', e: '🧊', c: 'garde', x: 'Como nació en la despensa, el garde-manger recibe, porciona y guarda los productos.', niv: 2 },
+  { q: 'Hornea los pasteles y prepara los postres', e: '🍰', c: 'patissier', x: 'El pâtissier es el repostero de la brigada.', niv: 1 },
+  { q: 'Hace la masa hojaldre y el pan del servicio', e: '🥐', c: 'patissier', x: 'Masas y panes son del pâtissier (o de un boulanger en las cocinas más grandes).', niv: 1 },
+  { q: 'Templa el chocolate para los bombones', e: '🍫', c: 'patissier', x: 'El chocolate y los dulces finos también son del pâtissier.', niv: 2 },
+];
+
+// Juego intermedio · ¿Antes, durante o después de Escoffier? (une el Tema 4 y abre la segunda mitad)
+export const EPOCAS_ESC = [
+  ['antes', 'Antes de Escoffier', '#5E4429'],
+  ['escoffier', 'En la época de Escoffier (1880-1930)', '#2E4A8C'],
+  ['despues', 'Después: la profesión moderna', '#3F7A4F'],
+];
+export const ANTES_DESPUES = [
+  { q: 'Aprender a cocinar solo mirando y repitiendo junto a un maestro, sin libros de técnica', e: '👀', c: 'antes', x: 'Así se aprendía el oficio antes de que Escoffier lo pusiera por escrito: el conocimiento no salía de esa cocina.', niv: 1 },
+  { q: 'Las cocinas del Topkapi organizadas por especialidades', e: '🕌', c: 'antes', x: 'El palacio de Estambul es del siglo XV: la idea de estaciones ya existía siglos antes de la brigada.', niv: 1 },
+  { q: 'El grand couvert de Luis XIV en Versalles', e: '👑', c: 'antes', x: 'Es del siglo XVII, dos siglos antes de Escoffier.', niv: 1 },
+  { q: 'Boulanger vende caldos «restaurativos» en París', e: '🍵', c: 'antes', x: 'Fue en 1765: el restaurante nació mucho antes que la brigada.', niv: 1 },
+  { q: 'Le Viandier, el recetario de Taillevent', e: '📜', c: 'antes', x: 'Es del siglo XIV, en las cortes de Francia.', niv: 2 },
+  { q: 'Los hermanos Delmonico abren su café en Nueva York', e: '🗽', c: 'antes', x: 'Fue en 1827. Escoffier nació en 1846.', niv: 2 },
+  { q: 'Se organiza la cocina en una brigada con puestos y jerarquías', e: '📋', c: 'escoffier', x: 'Es la gran obra de Escoffier, a finales del siglo XIX.', niv: 1 },
+  { q: 'Marthe Distel funda Le Cordon Bleu en París', e: '🎀', c: 'escoffier', x: 'Fue en 1895, en plena época de Escoffier.', niv: 1 },
+  { q: 'Las técnicas y las salsas se ponen por escrito para poder enseñarlas', e: '✍️', c: 'escoffier', x: 'Codificar el oficio es lo que hizo posible enseñarlo fuera de una cocina concreta.', niv: 1 },
+  { q: 'Se publica Le Guide culinaire, con miles de recetas ordenadas', e: '📗', c: 'escoffier', x: 'Escoffier lo publicó en 1903; todavía se consulta en las escuelas de cocina.', niv: 2 },
+  { q: 'Los grandes hoteles de lujo de Londres y París montan cocinas con brigada', e: '🏨', c: 'escoffier', x: 'Escoffier dirigió las cocinas del Savoy de Londres desde 1890 y luego las del Ritz de París.', niv: 2 },
+  { q: 'Los menús oficiales del Porfiriato se escriben en francés', e: '🇫🇷', c: 'escoffier', x: 'El Porfiriato (1876-1911) coincide con Escoffier: la cocina francesa era la cocina del poder también en México.', niv: 2 },
+  { q: 'Se funda el Culinary Institute of America', e: '🎓', c: 'despues', x: 'Fue en 1946, cuando Escoffier ya había muerto (1935).', niv: 1 },
+  { q: 'Julia Child enseña cocina francesa por televisión', e: '📺', c: 'despues', x: 'The French Chef empezó en 1963.', niv: 1 },
+  { q: 'Paul Bocuse funda el Bocuse d\'Or en Lyon', e: '🏆', c: 'despues', x: 'Fue en 1987: el oficio ya se compite como un deporte.', niv: 1 },
+  { q: 'La UNESCO declara la cocina tradicional mexicana Patrimonio de la Humanidad', e: '🌽', c: 'despues', x: 'Fue en 2010.', niv: 1 },
+  { q: 'Anthony Bourdain recorre el mundo mostrando la comida callejera en televisión', e: '🎒', c: 'despues', x: 'Sus programas son de finales del siglo XX y principios del XXI.', niv: 2 },
+  { q: 'Pedir un certificado de manejo higiénico para abrir un restaurante', e: '🧼', c: 'despues', x: 'Las certificaciones de higiene son un requisito de la profesión moderna.', niv: 2 },
+  { q: 'La nouvelle cuisine aligera las salsas', e: '🥢', c: 'despues', x: 'Fue en los años setenta, con Paul Bocuse entre sus figuras (Tema 1).', niv: 2 },
+  { q: 'El Speedee Service System de los hermanos McDonald', e: '🍔', c: 'despues', x: 'Fue en 1948: la cocina en línea como fábrica (Tema 4.4).', niv: 2 },
+];
+
+// Juego de salida · ¿Quién lo hizo? (lo esencial de 4.5 y el cierre del libro)
+export const PROTAGONISTAS = [
+  ['escoffier', 'Auguste Escoffier', '#2E4A8C'],
+  ['cordon', 'Le Cordon Bleu', '#2E6FA8'],
+  ['julia', 'Julia Child', '#A63D2F'],
+  ['bourdain', 'Anthony Bourdain', '#5E4429'],
+  ['unesco', 'La UNESCO', '#3F7A4F'],
+  ['bocuse', 'Paul Bocuse', '#C98A2C'],
+];
+export const QUIEN_LO_HIZO = [
+  { q: 'Lo llamaban «emperador de los chefs, y chef de los emperadores»', e: '👑', c: 'escoffier', x: 'Así se conocía a Auguste Escoffier en su tiempo.', niv: 1 },
+  { q: 'Organizó la cocina en una brigada con puestos y jerarquías', e: '📋', c: 'escoffier', x: 'Se le atribuye la brigada de cocina.', niv: 1 },
+  { q: 'Codificó técnicas y salsas para que pudieran enseñarse de manera sistemática', e: '✍️', c: 'escoffier', x: 'Antes, el oficio solo se transmitía de maestro a aprendiz, de forma oral.', niv: 1 },
+  { q: 'Su sistema es, según el libro, la razón de que hoy exista esta licenciatura', e: '🎓', c: 'escoffier', x: 'Sin la sistematización de Escoffier, la cocina no se podría enseñar en un aula.', niv: 2 },
+  { q: 'Publicó Le Guide culinaire en 1903', e: '📗', c: 'escoffier', x: 'El gran recetario de la cocina clásica francesa.', niv: 2 },
+  { q: 'Nació en 1895 como clases para los suscriptores de una revista', e: '📰', c: 'cordon', x: 'Marthe Distel lanzó La Cuisinière Cordon Bleu y ofreció clases con chefs para vender más revistas.', niv: 1 },
+  { q: 'La fundó una periodista, Marthe Distel, en París', e: '🎀', c: 'cordon', x: 'Le Cordon Bleu es la escuela de cocina formal más antigua y prestigiosa.', niv: 1 },
+  { q: 'Su nombre viene de la cinta azul de una orden de caballeros creada en 1578', e: '🎗️', c: 'cordon', x: 'Los banquetes de la Orden del Espíritu Santo se conocían como «Cordon Bleu».', niv: 2 },
+  { q: 'Hoy suma más de 35 institutos en 20 países', e: '🌐', c: 'cordon', x: 'Creció de unas clases de revista a una red mundial de escuelas.', niv: 2 },
+  { q: 'Una estadounidense que estudió cocina en París en 1950', e: '✈️', c: 'julia', x: 'Julia Child estudió en Le Cordon Bleu y después llevó la cocina francesa a Estados Unidos.', niv: 1 },
+  { q: 'The French Chef (1963): la cocina francesa como programa de televisión', e: '📺', c: 'julia', x: 'Julia Child demostró que el oficio podía enseñarse y disfrutarse como entretenimiento en casa.', niv: 1 },
+  { q: 'Abrió camino a las chefs mujeres al llevar la cocina profesional a audiencias masivas', e: '👩‍🍳', c: 'julia', x: 'El libro le atribuye buena parte de la apertura de la cocina profesional a las mujeres.', niv: 2 },
+  { q: 'Mezcló la crónica gastronómica con el periodismo de viajes', e: '🎒', c: 'bourdain', x: 'Anthony Bourdain llevó la cocina a la televisión como viaje y como crónica.', niv: 1 },
+  { q: 'Trató la comida callejera con el mismo respeto que un restaurante de alta cocina', e: '🌮', c: 'bourdain', x: 'Para Bourdain, un puesto de la calle merecía la misma atención que un restaurante con estrellas.', niv: 1 },
+  { q: 'Antes de la televisión fue cocinero en Nueva York y escribió Kitchen Confidential (2000)', e: '📕', c: 'bourdain', x: 'Su libro contó cómo es por dentro la cocina de un restaurante.', niv: 2 },
+  { q: 'En 2010 reconoció la cocina tradicional mexicana', e: '🌽', c: 'unesco', x: 'La inscribió como Patrimonio Cultural Inmaterial de la Humanidad.', niv: 1 },
+  { q: 'Inscribió el washoku japonés y el kimjang coreano en 2013', e: '🍱', c: 'unesco', x: 'Tradiciones culinarias completas como patrimonio de la humanidad.', niv: 1 },
+  { q: 'Protege una cocina como práctica cultural completa: cultivo, técnica, convivencia y transmisión', e: '🤝', c: 'unesco', x: 'Una cocina no es solo un conjunto de recetas.', niv: 2 },
+  { q: 'Reconoció a las cocineras tradicionales, no a un chef ni a un restaurante', e: '🫓', c: 'unesco', x: 'El reconocimiento de 2010 fue para toda una práctica cultural y para quienes la sostienen.', niv: 2 },
+  { q: 'Fundó en 1987 el campeonato mundial de cocina más prestigioso', e: '🏆', c: 'bocuse', x: 'El Bocuse d\'Or lleva su nombre.', niv: 1 },
+  { q: 'Su competencia se celebra cada dos años en Lyon', e: '⏱️', c: 'bocuse', x: 'Equipos de todo el mundo compiten con el reloj y los jueces a la vista.', niv: 1 },
+  { q: 'Fue una de las figuras de la nouvelle cuisine que vimos en el Tema 1', e: '🥢', c: 'bocuse', x: 'Paul Bocuse aparece en el libro dos veces: en la nouvelle cuisine y en las competencias.', niv: 2 },
+];

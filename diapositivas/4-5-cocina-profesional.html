@@ -8,8 +8,12 @@
 <body>
 <!-- =====================================================================
      SESIÓN: Jueves 3 de diciembre · 4.5 La cocina profesional · 3 horas
-     CIERRE DEL LIBRO — incluye video-foro e indicaciones de la exposición final
+     CIERRE DEL LIBRO. Formato paso a paso con tres juegos: de entrada («¿Quién es quién en la brigada?»),
+     intermedio («¿Antes, durante o después de Escoffier?») y de salida («¿Quién lo hizo?»).
+     Video-foro, pausa activa, línea del tiempo de la profesión, rúbrica de la exposición final
+     (viernes 4) y tiempo para las preguntas 21 a 23. La Entrega 2 cierra hoy a las 23:59.
      Fuente: libro de texto Origen de las Cocinas, Tema 4.5
+     Lo que va en "minutos", "evaluacion" y "notas" solo lo ve el docente (tecla S o ?docente).
      ===================================================================== -->
 <script>
 const PRESENTACION = {
@@ -22,23 +26,43 @@ const PRESENTACION = {
       titulo: "4.5 La cocina profesional",
       subtitulo: "Por qué hoy existe esta licenciatura",
       duracion: "3 horas",
-      imagen: "img/brigada_escoffier.jpg" },
+      imagen: "img/brigada_escoffier.jpg",
+      minutos: "0-1",
+      notas: "Sesión de 3 horas, la última de contenido del libro. Hay tres juegos de práctica (no califican): entrada, intermedio después de la pausa y salida. Todos están en Tareas → 4.5 La cocina profesional. Recuérdales desde el inicio que la Entrega 2 de Mi Plato, Mi Historia cierra hoy a las 23:59." },
 
     { tipo: "objetivos",
       intro: "Cerramos el libro con el capítulo que explica por qué tú estás sentado en esta clase.",
       puntos: [
-        "Vas a conocer a Escoffier y la brigada de cocina.",
-        "Vas a entender cómo nacieron las escuelas culinarias.",
-        "Vas a participar en un video-foro sobre la profesionalización del oficio.",
-        "Vas a recibir las indicaciones y la rúbrica de tu exposición final."
-      ] },
+        "Calentar con el juego **¿Quién es quién en la brigada?**",
+        "Conocer a **Escoffier** y la **brigada de cocina**.",
+        "Entender cómo nacieron las **escuelas culinarias** y cómo la cocina llegó a la **televisión**, a la **UNESCO** y a las **competencias**.",
+        "Recibir la **rúbrica de tu exposición final** de mañana.",
+        "Avanzar las **preguntas 21 a 23** y cerrar la **Entrega 2**, que vence **hoy a las 23:59**."
+      ],
+      pasoAPaso: true,
+      minutos: "1-3" },
+
+    { tipo: "plataforma",
+      etiqueta: "Juego de entrada", tipoAct: "Individual · juego de 5 minutos",
+      titulo: "¿Quién es quién en la brigada?",
+      enlace: "../tareas.html#brigada", textoEnlace: "Tareas → ¿Quién es quién en la brigada?",
+      minutos: "3-9", evaluacion: "Formativo",
+      notas: "Que jueguen en «Básico» antes de ver el tema: son alumnos de cocina y varios puestos ya los conocen; al responder leen por qué. Sigue quién entró en Panel → Monitor en vivo → Juegos. Al final pregunta: ¿qué puesto les costó más? Lo retomamos en la tabla de los puestos.",
+      pasos: [
+        "Escanea el QR: **Tareas → ¿Quién es quién en la brigada?**",
+        "Aparece una tarea de cocina: **¿de qué puesto de la brigada es?**",
+        "Elige **Básico**. Al responder, lee por qué."
+      ],
+      pasoAPaso: true },
 
     { tipo: "pregunta",
-      minutos: "0-10", evaluacion: "Formativo",
+      minutos: "9-11",
+      evaluacion: "Formativo",
       pregunta: "Antes de 1900, ¿cómo se aprendía a cocinar profesionalmente?",
       respuesta: "**Mirando y repitiendo** dentro de una cocina concreta, de maestro a aprendiz. No había libros de técnica, ni escuelas, ni manera de que ese conocimiento **saliera de esa cocina**." },
 
     { tipo: "tema",
+      minutos: "11-13",
       titulo: "El último gran salto",
       puntos: [
         "El último salto que explica la gastronomía como se practica hoy es la **profesionalización sistemática** del oficio.",
@@ -49,8 +73,9 @@ const PRESENTACION = {
       pasoAPaso: true },
 
     { tipo: "tema",
+      minutos: "13-18",
       titulo: "Escoffier y la brigada de cocina",
-      minutos: "11-35", evaluacion: "Formativo",
+      evaluacion: "Formativo",
       puntos: [
         "Se le atribuye la creación de la **brigada de cocina**: la jerarquía de puestos con funciones claramente delimitadas.",
         "Y la **codificación** de un cuerpo de técnicas, salsas y procedimientos.",
@@ -72,21 +97,44 @@ const PRESENTACION = {
           ] }
       ] },
 
+    { tipo: "tablaPasos",
+      titulo: "Los puestos de la brigada",
+      columnas: ["Puesto", "Qué hace", "Ejemplo"],
+      filas: [
+        ["**Chef de cocina**", "Dirige: menú, pedidos, personal. No tiene estación propia.", "Decide la carta de temporada."],
+        ["**Sous-chef**", "El segundo al mando; supervisa a los jefes de partida.", "Dirige el pase cuando el chef no está."],
+        ["**Saucier**", "Salsas, fondos y salteados. El puesto de más prestigio.", "Demi-glace, salsa holandesa."],
+        ["**Poissonnier**", "Pescados y mariscos.", "Fumet, pescado del día."],
+        ["**Rôtisseur**", "Asados, parrilla y frituras.", "Pieza de res al horno."],
+        ["**Entremetier**", "Verduras, sopas, huevos y guarniciones.", "Sopa del día, arroz."],
+        ["**Garde-manger**", "La cocina fría y la despensa.", "Ensaladas, terrinas, embutidos."],
+        ["**Pâtissier**", "Repostería, masas y pan.", "Hojaldre, postres, bombones."],
+        ["**Commis**", "Ayudante que aprende en cada estación.", "Así empieza casi todo cocinero."]
+      ],
+      revelar: "fila",
+      densa: true,
+      pie: "Antes de cada clic: **¿qué hace este puesto?**",
+      minutos: "18-23",
+      notas: "Retroalimenta el juego de entrada: detente en el puesto que más fallaron. Pregunta quién ya ha trabajado en una cocina y en qué puesto. El commis es donde empieza casi todo cocinero profesional." },
+
     { tipo: "cita",
       texto: "La sistematización impulsada por Escoffier y por otros cocineros de su generación es, en un sentido muy directo, la razón de que hoy exista algo como esta misma licenciatura.",
       autor: "Origen de las Cocinas, Tema 4.5",
+      minutos: "23-24",
       notas: "Léela despacio. Es la frase que conecta todo el libro con el salón donde están sentados." },
 
     { tipo: "video",
+      minutos: "24-40",
       titulo: "Escoffier: el orden en la cocina",
       youtube: "https://www.youtube.com/watch?v=bDIx0593Rps",
       pie: "Video en español sobre cómo Escoffier organizó la cocina profesional moderna.",
       notas: "Es el video del foro. Antes de ponerlo, pide que busquen tres cosas: 1) cómo eran las cocinas antes de él, 2) qué cambió con la brigada, 3) qué hizo por la dignidad del oficio. Alternativa: “Escoffier, más que un cocinero”, https://www.youtube.com/watch?v=aZudclr6yuA" },
 
     { tipo: "tarea",
+      minutos: "40-60",
       titulo: "Video-foro",
       etiqueta: "Foro",
-      minutos: "36-60", evaluacion: "Participación",
+      evaluacion: "Participación",
       notas: "Deja que hablen varios antes de opinar tú. Anota en el pizarrón las ideas que vayan saliendo.",
       puntos: [
         "**¿Qué cambió realmente** en la cocina a partir de Escoffier?",
@@ -95,9 +143,29 @@ const PRESENTACION = {
         "**¿Una cocina tradicional de pueblo es menos profesional** que una con brigada? ¿Por qué?"
       ] },
 
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "5 minutos",
+      minutos: "60-65",
+      texto: "**La brigada se estira.** De pie, cada quien en su lugar. Cuando escuches un puesto, haz su gesto diez veces: **saucier**, gira las muñecas como si batieras una salsa; **pâtissier**, abre y cierra las manos como si amasaras; **rôtisseur**, estira los brazos hacia arriba como si alcanzaras la campana; **garde-manger**, gira el cuello despacio, de un lado a otro. Al final, tres respiraciones profundas y todos juntos: **¡Oui, chef!**" },
+
+    { tipo: "plataforma",
+      etiqueta: "Juego intermedio", tipoAct: "Individual · juego de 5 minutos",
+      titulo: "¿Antes, durante o después de Escoffier?",
+      enlace: "../tareas.html#antes-despues", textoEnlace: "Tareas → ¿Antes, durante o después de Escoffier?",
+      minutos: "65-71", evaluacion: "Formativo",
+      notas: "Activa la segunda mitad de la clase: mezcla lo del Tema 4 que ya vieron (Topkapi, Versalles, Boulanger, Delmonico's, Porfiriato) con lo que viene (Le Cordon Bleu, Julia Child, UNESCO, Bocuse d'Or). Que jueguen en «Básico». Al final pregunta: ¿qué hecho los sorprendió? Escoffier vivió de 1846 a 1935.",
+      pasos: [
+        "Escanea el QR: **Tareas → ¿Antes, durante o después de Escoffier?**",
+        "Aparece un hecho de todo el Tema 4: **¿cuándo pasó?**",
+        "Elige **Básico**. Al responder, lee la fecha."
+      ],
+      pasoAPaso: true },
+
     { tipo: "tema",
+      minutos: "71-77",
       titulo: "Nacen las escuelas culinarias",
-      minutos: "61-85", evaluacion: "Formativo",
+      evaluacion: "Formativo",
       puntos: [
         "La más antigua y prestigiosa es **Le Cordon Bleu**, fundada en **París en 1895** por la periodista **Marthe Distel**.",
         "Ese mismo año lanzó la revista *La Cuisinière Cordon Bleu* y ofreció a sus suscriptores **clases con chefs profesionales** para aumentar las ventas.",
@@ -119,18 +187,21 @@ const PRESENTACION = {
           ] }
       ] },
 
-    { tipo: "tabla",
+    { tipo: "tablaPasos",
       titulo: "Las dos escuelas que marcaron el modelo",
       columnas: ["Escuela", "Fundación", "Aporte principal"],
       filas: [
-        ["Le Cordon Bleu", "1895, París", "Primera gran escuela culinaria formal; hoy más de 35 institutos en 20 países"],
-        ["Culinary Institute of America", "1946, Estados Unidos", "Modelo de educación culinaria formal y estandarizada en el ámbito anglosajón"]
+        ["**Le Cordon Bleu**", "1895, París", "Primera gran escuela culinaria formal; hoy más de 35 institutos en 20 países."],
+        ["**Culinary Institute of America**", "1946, Estados Unidos", "Modelo de educación culinaria formal y estandarizada en el ámbito anglosajón, hoy estándar en cualquier escuela de gastronomía, incluida esta licenciatura."]
       ],
-      pasoAPaso: true },
+      revelar: "fila",
+      pie: "Antes de cada clic: **¿en qué se parece a tu escuela?**",
+      minutos: "77-80" },
 
     { tipo: "tema",
+      minutos: "80-90",
       titulo: "Mujeres en la cocina profesional",
-      minutos: "86-105", evaluacion: "Formativo",
+      evaluacion: "Formativo",
       notas: "Trata el tema con seriedad. Pregunta cuántas chefs mujeres conocen por nombre, y cuántos chefs hombres.",
       puntos: [
         "**La paradoja:** la cocina doméstica ha sido históricamente asignada a las mujeres en casi todas las culturas.",
@@ -153,7 +224,13 @@ const PRESENTACION = {
           ] }
       ] },
 
+    { tipo: "pregunta",
+      pregunta: "¿Quién fundó la escuela de cocina más prestigiosa del mundo?",
+      respuesta: "**Una mujer: Marthe Distel**, y no era cocinera sino **periodista**. Es una de las pocas figuras femeninas centrales de esa época, aunque su papel fue empresarial y editorial, no de cocina en línea.",
+      minutos: "90-91" },
+
     { tipo: "tema",
+      minutos: "91-98",
       titulo: "La televisión y los medios",
       puntos: [
         "**Julia Child** no solo estudió en Le Cordon Bleu: convirtió la cocina francesa en un **fenómeno televisivo de masas** en Estados Unidos con su programa de **1963**.",
@@ -177,8 +254,9 @@ const PRESENTACION = {
       ] },
 
     { tipo: "tema",
+      minutos: "98-106",
       titulo: "La UNESCO y el Patrimonio de la Humanidad",
-      minutos: "106-125", evaluacion: "Formativo",
+      evaluacion: "Formativo",
       puntos: [
         "Desde 2010, la UNESCO empezó a inscribir **tradiciones culinarias completas** en su lista de Patrimonio Cultural Inmaterial.",
         "**2010:** la **cocina tradicional mexicana**, la comida gastronómica de los franceses y la **dieta mediterránea** (ampliada a más países en 2013).",
@@ -201,6 +279,7 @@ const PRESENTACION = {
       ] },
 
     { tipo: "tema",
+      minutos: "106-112",
       titulo: "Competencias y certificaciones",
       puntos: [
         "El **Bocuse d'Or**, fundado en **1987** por **Paul Bocuse**, el mismo chef de la nouvelle cuisine del Tema 1, es el campeonato mundial de cocina más prestigioso.",
@@ -223,7 +302,26 @@ const PRESENTACION = {
           ] }
       ] },
 
+    { tipo: "lineaTiempo",
+      titulo: "Del aprendiz al Bocuse d'Or",
+      intro: "Cómo un oficio de taller se volvió una profesión. Avanza (→).",
+      minutos: "112-117",
+      notas: "Es el resumen del tema para el examen. En el último evento, pregunta antes de revelar.",
+      eventos: [
+        { fecha: "Antes de 1880", ico: "👀", color: "#5E4429", titulo: "Mirar y repetir", texto: "El oficio se aprende **de maestro a aprendiz**, dentro de una cocina concreta. El conocimiento no circula." },
+        { fecha: "Finales del siglo XIX", ico: "📋", color: "#2E4A8C", titulo: "La brigada de Escoffier", texto: "Puestos, jerarquías y técnicas **por escrito**: la cocina se puede **enseñar**." },
+        { fecha: "1895", ico: "🎀", color: "#2E6FA8", titulo: "Le Cordon Bleu", texto: "La periodista **Marthe Distel** abre en París clases de cocina para los suscriptores de su revista." },
+        { fecha: "1946", ico: "🎓", color: "#3F7A4F", titulo: "Culinary Institute of America", texto: "El modelo de escuela culinaria formal en Estados Unidos." },
+        { fecha: "1950", ico: "✈️", color: "#A63D2F", titulo: "Julia Child en París", texto: "Estudia en **Le Cordon Bleu**." },
+        { fecha: "1963", ico: "📺", color: "#A63D2F", titulo: "The French Chef", texto: "Julia Child lleva la cocina francesa a la **televisión**." },
+        { fecha: "1987", ico: "🏆", color: "#C98A2C", titulo: "El Bocuse d'Or", texto: "**Paul Bocuse** funda en Lyon el campeonato mundial de cocina." },
+        { fecha: "2010", ico: "🌽", color: "#3F7A4F", titulo: "La UNESCO", texto: "La **cocina tradicional mexicana** es Patrimonio Cultural Inmaterial de la Humanidad." },
+        { fecha: "Hoy", ico: "👨‍🍳", color: "#16213A", titulo: "Tú", texto: "Un salón de clases de cocina en Campeche.",
+          pregunta: "¿Qué tiene que ver esta línea del tiempo contigo?", respuesta: "**Todo:** sin la sistematización que empezó con Escoffier, la cocina no se podría estudiar como **licenciatura**. Tú eres el último punto de esta línea." }
+      ] },
+
     { tipo: "tema",
+      minutos: "117-122",
       titulo: "De Mesopotamia a tu celular",
       notas: "Cierre del libro. Haz el recorrido en voz alta con el grupo antes de mostrar los puntos.",
       puntos: [
@@ -234,41 +332,78 @@ const PRESENTACION = {
       ],
       pasoAPaso: true },
 
+    { tipo: "palabrasHoy",
+      titulo: "Palabras de hoy",
+      pasoAPaso: false,
+      minutos: "122-124",
+      terminos: ["Brigada de cocina", "Sous-chef", "Jefe de partida", "Saucier", "Garde-manger", "Le Cordon Bleu", "Bocuse d'Or", "Patrimonio Cultural Inmaterial"] },
+
+    { tipo: "tablaPasos",
+      titulo: "Así se califica tu exposición de mañana",
+      columnas: ["Criterio", "Excelente", "Lo que baja puntos"],
+      filas: [
+        ["**Dominio de su platillo**", "Explica origen, técnica, rutas y significado **sin leer**.", "Se apoya mucho en notas, o lee."],
+        ["**Uso del curso**", "Conecta su platillo con **al menos dos temas** del curso.", "Menciona el curso de forma general, o no lo conecta."],
+        ["**Reflexión final**", "Comparte con claridad **qué aprendió** que no sabía al inicio.", "Reflexión breve o general, o no hay reflexión."],
+        ["**Tiempo y material de apoyo**", "Respeta los **2 a 3 minutos** y su material es claro.", "Se excede, o el material es pobre o no hay."]
+      ],
+      revelar: "fila",
+      densa: true,
+      pie: "La rúbrica completa está en el Aula Virtual: **Rúbricas → Exposición final del proyecto**.",
+      minutos: "124-130",
+      notas: "Es la rúbrica «Exposición final del proyecto» de la plataforma (10 de los 40 puntos del proyecto). Insiste en el criterio de no leer: ensayen con reloj." },
+
     { tipo: "tarea",
       titulo: "Exposición final individual",
       etiqueta: "Indicaciones",
-      minutos: "126-160", evaluacion: "Sumativo · Rúbrica de Exposición",
-      notas: "Entrega aquí la rúbrica impresa y resuelve dudas. Es la última oportunidad antes de la exposición del 4 de diciembre.",
+      minutos: "130-140", evaluacion: "Sumativo · Rúbrica de Exposición final",
+      notas: "Resuelve dudas: es la última oportunidad antes de la exposición. Si alguien quiere traer el platillo, que lo avise hoy. Pide que suban su material de apoyo a la plataforma para no perder tiempo conectando memorias.",
       puntos: [
-        "Mañana, **viernes 4 de diciembre**, cada quien expone su proyecto **Mi Plato, Mi Historia**.",
-        "Prepara tu **material de apoyo**: diapositivas, cartel, fotografías o el platillo mismo si es posible.",
-        "Tu exposición debe **contar la historia del platillo**: de dónde viene, qué rutas lo explican, qué cambió y qué permanece.",
-        "Revisa la **rúbrica** antes de preparar tu material: ahí está exactamente lo que se va a evaluar."
-      ] },
-
-    { tipo: "repaso",
-      notas: "Unos 5 minutos. Es el último repaso relámpago del libro.",
-      preguntas: [
-        { pregunta: "¿Qué creó Escoffier para organizar el trabajo en cocina?", respuesta: "La **brigada de cocina**, con jerarquía de puestos y funciones delimitadas." },
-        { pregunta: "¿Quién fundó Le Cordon Bleu en 1895 y qué oficio tenía?", respuesta: "**Marthe Distel**, que era **periodista**, no cocinera." },
-        { pregunta: "¿Qué reconoció la UNESCO en 2010 sobre México?", respuesta: "La **cocina tradicional mexicana** como Patrimonio Cultural Inmaterial." },
-        { pregunta: "¿Cuál es la idea con la que abre y cierra este libro?", respuesta: "Que la gastronomía es **cocinar y contar esa cocina** a los demás." }
-      ] },
+        "Mañana, **viernes 4 de diciembre**, cada quien expone su proyecto **Mi Plato, Mi Historia** ante el grupo, en **2 a 3 minutos**.",
+        "Cuenta la **historia de tu platillo**: de dónde viene, qué técnica usa, qué rutas lo explican, qué cambió y qué permanece.",
+        "Conéctalo con **al menos dos temas** del curso y cierra con **qué aprendiste** que no sabías.",
+        "Prepara tu **material de apoyo**: diapositivas, cartel, fotografías o el platillo mismo si es posible. **No leas**: ensaya con reloj."
+      ],
+      pasoAPaso: true },
 
     { tipo: "proyecto",
-      minutos: "161-175",
-      notas: "Son las últimas tres preguntas del proyecto. Da tiempo real para que las trabajen y pregunten.",
+      minutos: "140-164",
+      notas: "Tiempo real de trabajo. Primero, que revisen que su Entrega 2 (preguntas 1 a 20) esté completa en el Taller de Mi Plato: cierra hoy a las 23:59. Después avanzan las preguntas 21 a 23, que se entregan por escrito hasta el jueves 10 de diciembre, y preparan su exposición.",
       preguntas: [
         { numero: 21, texto: "¿Los ingredientes originales de mi platillo siguen siendo igual de accesibles o sustentables de producir hoy que hace 100 años o más?" },
         { numero: 22, texto: "Si tuviera que servir este platillo hoy en un restaurante, ¿qué le cambiaría sin perder su esencia histórica?" },
         { numero: 23, texto: "Reflexión final: ¿qué aprendí investigando mi platillo que no sabía al principio del cuatrimestre?" }
       ] },
 
+    { tipo: "repaso",
+      notas: "Unos 5 minutos. Es el último repaso relámpago del libro. Lanza cada pregunta al grupo y espera respuestas antes de mostrarla.",
+      minutos: "164-169",
+      preguntas: [
+        { pregunta: "¿Qué creó Escoffier para organizar el trabajo en cocina?", respuesta: "La **brigada de cocina**, con jerarquía de puestos y funciones delimitadas." },
+        { pregunta: "¿Qué puesto de la brigada se encarga de las salsas?", respuesta: "El **saucier**." },
+        { pregunta: "¿Quién fundó Le Cordon Bleu en 1895 y qué oficio tenía?", respuesta: "**Marthe Distel**, que era **periodista**, no cocinera." },
+        { pregunta: "¿Qué reconoció la UNESCO en 2010 sobre México?", respuesta: "La **cocina tradicional mexicana** como Patrimonio Cultural Inmaterial." },
+        { pregunta: "¿Cuál es la idea con la que abre y cierra este libro?", respuesta: "Que la gastronomía es **cocinar y contar esa cocina** a los demás." }
+      ] },
+
+    { tipo: "plataforma",
+      etiqueta: "Juego de salida", tipoAct: "Individual · juego de 5 minutos",
+      titulo: "¿Quién lo hizo?",
+      enlace: "../tareas.html#quien-lo-hizo", textoEnlace: "Tareas → ¿Quién lo hizo?",
+      minutos: "169-176", evaluacion: "Formativo",
+      notas: "Ahora en «Experto»: es la comprobación de lo que se llevan de la clase. Al final, que digan su marca en voz alta y pregunta qué protagonista confundieron. Recuérdales que este juego y los demás del Parcial 2 sirven para repasar para el Examen Final del miércoles 9.",
+      pasos: [
+        "Escanea el QR: **Tareas → ¿Quién lo hizo?**",
+        "Aparece un logro o un dato: ¿fue **Escoffier, Le Cordon Bleu, Julia Child, Bourdain, la UNESCO o Bocuse**?",
+        "Elige **Experto**. Al terminar, di tu marca."
+      ],
+      pasoAPaso: true },
+
     { tipo: "cierre",
       minutos: "176-180",
-      evidencia: "Participación en el video-foro y ficha del proyecto pulida, lista para exponer.",
-      materiales: "Libro de texto, Tema 4.5; rúbrica de exposición impresa.",
-      proxima: "**Viernes 4 de diciembre: exposición final individual.** Trae tu material de apoyo listo y la ficha completa de Mi Plato, Mi Historia." }
+      evidencia: "Participación en el video-foro, los tres juegos de la clase y la **Entrega 2** completa en la plataforma.",
+      materiales: "Libro de texto, Tema 4.5, y **celular con internet**.",
+      proxima: "**Hoy a las 23:59:** cierra la **Entrega 2** de Mi Plato, Mi Historia (preguntas 1 a 20). **Mañana, viernes 4 de diciembre:** exposición final individual de 2 a 3 minutos; trae tu material de apoyo listo. Las preguntas 21 a 23 se entregan por escrito hasta el jueves 10 de diciembre." }
   ]
 };
 </script>

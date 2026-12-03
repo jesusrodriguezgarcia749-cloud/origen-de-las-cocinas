@@ -264,6 +264,11 @@ export const TEMAS_TAREAS = [
   { tema: '4.4', titulo: 'El primer restaurante', fecha: '2026-11-20', fechaTexto: 'Vie 20 de noviembre', acts: [
     { id: 'menu', tipo: 'cuadro', icono: '📜', nombre: 'Diseñen un menú à la carte', modo: 'En equipo · en vivo', desc: 'Una carta de época inspirada en Delmonico\'s o en un restaurante porfirista: entradas, fuertes y postres con precio, carta de vinos y el mensaje que manda a su clientela. Con ejemplo guía.' },
   ] },
+  { tema: '4.5', titulo: 'La cocina profesional', fecha: '2026-12-03', fechaTexto: 'Jue 3 de diciembre', acts: [
+    { id: 'brigada', tipo: 'practica', icono: '👨‍🍳', nombre: '¿Quién es quién en la brigada?', modo: 'Juego de entrada · 5 min', desc: 'Demi-glace, fumet, terrinas, hojaldre, la parrilla, el pase… ¿de qué puesto de la brigada de Escoffier es cada tarea?' },
+    { id: 'antes-despues', tipo: 'practica', icono: '⏳', nombre: '¿Antes, durante o después de Escoffier?', modo: 'Juego intermedio · 5 min', desc: 'Del Topkapi al Bocuse d\'Or: ¿cada hecho del Tema 4 pasó antes de Escoffier, en su época o después?' },
+    { id: 'quien-lo-hizo', tipo: 'practica', icono: '🏆', nombre: '¿Quién lo hizo?', modo: 'Juego de salida · 5 min', desc: 'Escoffier, Le Cordon Bleu, Julia Child, Anthony Bourdain, la UNESCO o Paul Bocuse: el cierre del libro y repaso para el Examen Final.' },
+  ] },
 ];
 export const TAREAS_DIG = Object.fromEntries(TEMAS_TAREAS.flatMap(t => t.acts.map(a => [a.id, { ...a, tema: t.tema, titulo: t.titulo, fecha: t.fecha, fechaTexto: t.fechaTexto }])));
 export const califica = a => a && ['atlas', 'cuadro', 'desarma', 'influencias', 'especias', 'recado', 'fusion', 'ficha'].includes(a.tipo);

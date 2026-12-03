@@ -9,7 +9,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, FieldPath, collection, getDocs, query, orderBy, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { CUADRO_MM, CUADROS, PLATILLOS, TEMAS_TAREAS, TAREAS_DIG, califica, catalogoId, sugerirCuadro, MIN_PALABRAS_CELDA, INFLUENCIAS, sugerirInfluencias, ESPECIAS, subregionDe, sugerirEspecias, FUSION, sugerirFusion } from "./clase-datos.js?v=2026111703";
+import { CUADRO_MM, CUADROS, PLATILLOS, TEMAS_TAREAS, TAREAS_DIG, califica, catalogoId, sugerirCuadro, MIN_PALABRAS_CELDA, INFLUENCIAS, sugerirInfluencias, ESPECIAS, subregionDe, sugerirEspecias, FUSION, sugerirFusion } from "./clase-datos.js?v=2026120301";
 import { cierreDe, prorrogaDe, estaAbierta, reaperturaDe } from "./cierre-tareas.js?v=2026112702";
 import { DocITES } from "./docx-ites.js?v=2026111202";
 import { INGREDIENTES, CONTINENTES } from "./aporto-datos.js";
@@ -21,8 +21,8 @@ import { RECADOS, ORIGENES, LLEGADAS, INGS, CLAVE_RECADO, HISTORIA, LINEA_TIEMPO
 import { comprimir, idFoto, MAX_FOTOS, fotosAlWord } from "./fotos.js";
 import { actArmaHangi } from "./arma-hangi.js?v=2026111001";
 import { FICHAS, sugerirFicha, palabrasF } from "./fichas-datos.js?v=2026111901";
-import { FUNCIONES, QUE_FUNCION, CORTES, QUE_CORTE } from "./tema4-datos.js?v=2026111701";
-import { wordTarea } from "./tarea-word.js?v=2026111901";
+import { FUNCIONES, QUE_FUNCION, CORTES, QUE_CORTE, PUESTOS, QUE_PUESTO, EPOCAS_ESC, ANTES_DESPUES, PROTAGONISTAS, QUIEN_LO_HIZO } from "./tema4-datos.js?v=2026120301";
+import { wordTarea } from "./tarea-word.js?v=2026120301";
 import { formacionDe, formaciones, formacionDeTarea, abiertas as inscAbiertas, equipoDe, equiposDe, tareasDeFormacion, enEquipo } from "./equipos.js";
 
 const db = getFirestore(initializeApp(firebaseConfig));
@@ -269,7 +269,7 @@ function ruta() {
     window.scrollTo({ top: 0 }); return;
   }
   JUEGO = a.tipo === 'practica' ? a.id : null; if (JUEGO) reportarJuego({ estado: 'menu', entroMs: Date.now() });
-  (a.tipo === 'practica' ? { aporto: actAporto, campeche: actCampeche, 'que-influencia': actQueInfluencia, 'platillos-america': actPlatillosAmerica, 'que-asia': actQueAsia, 'que-europa': actQueEuropa, 'vuelta-mundo': actVueltaMundo, 'arma-hangi': c => actArmaHangi(c, sesion && sesion.nombre), 'que-funcion': actQueFuncion, 'que-corte': actQueCorte }[a.id] : { cuadro: c => actCuadro(c, a), desarma: actDesarma, influencias: actInfluencias, especias: actEspecias, recado: actRecado, fusion: actFusion, ficha: c => actFicha(c, a) }[a.tipo])($('#cl-cuerpo'));
+  (a.tipo === 'practica' ? { aporto: actAporto, campeche: actCampeche, 'que-influencia': actQueInfluencia, 'platillos-america': actPlatillosAmerica, 'que-asia': actQueAsia, 'que-europa': actQueEuropa, 'vuelta-mundo': actVueltaMundo, 'arma-hangi': c => actArmaHangi(c, sesion && sesion.nombre), 'que-funcion': actQueFuncion, 'que-corte': actQueCorte, brigada: actBrigada, 'antes-despues': actAntesDespues, 'quien-lo-hizo': actQuienLoHizo }[a.id] : { cuadro: c => actCuadro(c, a), desarma: actDesarma, influencias: actInfluencias, especias: actEspecias, recado: actRecado, fusion: actFusion, ficha: c => actFicha(c, a) }[a.tipo])($('#cl-cuerpo'));
   window.scrollTo({ top: 0 });
 }
 // El QR de un equipo abre tareas.html#unir-CODIGO (vía unir.html): entra, se une y va a su tarea.
@@ -1159,6 +1159,32 @@ function actQueCorte(cont) {
     intro: 'La mesa fue un instrumento de poder en cortes que <b>nunca se conocieron</b>. Aparece una costumbre, un platillo o una escena: <b>¿de qué corte es?</b>',
     niveles: [{ id: 'basico', n: 'Básico', ico: '🌱', preg: 12, desc: 'Los casos más claros de cada corte.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 20, desc: 'Todos, con los detalles finos.', filtro: () => true }],
     estudiarBoton: 'Estudiar las cortes', estudiarIntro: 'Cada corte con sus pistas del juego.',
+  });
+}
+
+// ---------- 4.5 La cocina profesional: juego de entrada, intermedio y de salida
+function actBrigada(cont) {
+  juegoOpciones(cont, {
+    clave: 'brigada', items: QUE_PUESTO, opciones: PUESTOS, que: '',
+    intro: 'Escoffier organizó la cocina en una <b>brigada</b>: cada quien su estación y su jefe. Aparece una tarea de cocina: <b>¿de qué puesto de la brigada es?</b> Responde con lo que ya sabes; al contestar lee por qué.',
+    niveles: [{ id: 'basico', n: 'Básico', ico: '🌱', preg: 12, desc: 'Las tareas más claras de cada puesto.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 20, desc: 'Todas, con los casos que hay que pensar dos veces.', filtro: () => true }],
+    estudiarBoton: 'Estudiar los puestos de la brigada', estudiarIntro: 'Cada puesto de la brigada clásica con sus tareas.',
+  });
+}
+function actAntesDespues(cont) {
+  juegoOpciones(cont, {
+    clave: 'antesdespues', items: ANTES_DESPUES, opciones: EPOCAS_ESC, que: '',
+    intro: 'Escoffier (1846-1935) partió en dos la historia del oficio. Aparece un hecho de todo el Tema 4: <b>¿fue antes de Escoffier, en su época o después?</b>',
+    niveles: [{ id: 'basico', n: 'Básico', ico: '🌱', preg: 11, desc: 'Los hechos más conocidos.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 20, desc: 'Todos, con fechas que hay que pensar.', filtro: () => true }],
+    estudiarBoton: 'Estudiar la línea antes y después de Escoffier', estudiarIntro: 'Cada época con sus hechos y sus fechas.',
+  });
+}
+function actQuienLoHizo(cont) {
+  juegoOpciones(cont, {
+    clave: 'quienlohizo', items: QUIEN_LO_HIZO, opciones: PROTAGONISTAS, que: '',
+    intro: 'El cierre del libro: la cocina se vuelve profesión. Aparece un logro o un dato: <b>¿quién lo hizo?</b> Escoffier, Le Cordon Bleu, Julia Child, Anthony Bourdain, la UNESCO o Paul Bocuse.',
+    niveles: [{ id: 'basico', n: 'Básico', ico: '🌱', preg: 12, desc: 'Lo esencial de cada protagonista.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 20, desc: 'Todo, con los detalles finos para el Examen Final.', filtro: () => true }],
+    estudiarBoton: 'Estudiar a los protagonistas de 4.5', estudiarIntro: 'Cada protagonista de la cocina profesional con sus datos del juego.',
   });
 }
 

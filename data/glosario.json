@@ -260,6 +260,14 @@
    "o": "Sudáfrica"
   },
   {
+   "id": "bocuse-d-or",
+   "t": "Bocuse d'Or",
+   "c": "concepto",
+   "tema": "4.5",
+   "d": "Campeonato mundial de cocina fundado en 1987 por Paul Bocuse. Se celebra cada dos años en Lyon.",
+   "o": "Francia, 1987"
+  },
+  {
    "id": "borsch",
    "t": "Borsch",
    "c": "platillo",
@@ -776,6 +784,14 @@
    "o": "Centroamérica"
   },
   {
+   "id": "garde-manger",
+   "t": "Garde-manger",
+   "c": "concepto",
+   "tema": "4.5",
+   "d": "Puesto de la brigada a cargo de la cocina fría: ensaladas, terrinas, patés y embutidos. Quiere decir «el que guarda la comida» porque nació en la despensa.",
+   "o": "Francia"
+  },
+  {
    "id": "garum",
    "t": "Garum",
    "c": "ingrediente",
@@ -980,6 +996,18 @@
    "o": "1492 en adelante"
   },
   {
+   "id": "jefe-de-partida",
+   "t": "Jefe de partida",
+   "c": "concepto",
+   "tema": "4.5",
+   "d": "Cocinero a cargo de una estación de la brigada (salsas, pescados, asados, repostería…). En francés, chef de partie.",
+   "o": "Francia",
+   "v": [
+    "jefes de partida",
+    "chef de partie"
+   ]
+  },
+  {
    "id": "jerk",
    "t": "Jerk",
    "c": "técnica",
@@ -1078,6 +1106,17 @@
    "tema": "3.3",
    "d": "Leche de yegua fermentada, bebida de los pueblos nómadas de Asia Central.",
    "o": "Asia Central"
+  },
+  {
+   "id": "le-cordon-bleu",
+   "t": "Le Cordon Bleu",
+   "c": "lugar",
+   "tema": "4.5",
+   "d": "La escuela de cocina formal más antigua y prestigiosa, fundada en París en 1895 por la periodista Marthe Distel.",
+   "o": "París, 1895",
+   "v": [
+    "Cordon Bleu"
+   ]
   },
   {
    "id": "le-cuisinier-francois",
@@ -1516,6 +1555,14 @@
    ]
   },
   {
+   "id": "patrimonio-cultural-inmaterial",
+   "t": "Patrimonio Cultural Inmaterial",
+   "c": "concepto",
+   "tema": "4.5",
+   "d": "Lista de la UNESCO que protege tradiciones vivas. Desde 2010 incluye cocinas completas, como la cocina tradicional mexicana.",
+   "o": "UNESCO, 2010"
+  },
+  {
    "id": "pavlova",
    "t": "Pavlova",
    "c": "platillo",
@@ -1815,6 +1862,14 @@
    "o": "Rusia"
   },
   {
+   "id": "saucier",
+   "t": "Saucier",
+   "c": "concepto",
+   "tema": "4.5",
+   "d": "Puesto de la brigada a cargo de las salsas y los salteados; el de más prestigio en la cocina clásica francesa.",
+   "o": "Francia"
+  },
+  {
    "id": "secunda-mensa",
    "t": "Secunda mensa",
    "c": "concepto",
@@ -1859,6 +1914,14 @@
    "tema": "3.2",
    "d": "Cocina afroamericana del sur de Estados Unidos: pollo frito, verduras guisadas, pan de maíz.",
    "o": "Estados Unidos"
+  },
+  {
+   "id": "sous-chef",
+   "t": "Sous-chef",
+   "c": "concepto",
+   "tema": "4.5",
+   "d": "El segundo al mando de la cocina: supervisa a los jefes de partida y toma el mando cuando el chef no está.",
+   "o": "Francia"
   },
   {
    "id": "speedee-service-system",
