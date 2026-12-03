@@ -464,6 +464,8 @@
           const sec = Reveal.getCurrentSlide(); if (!sec) return;
           let f = parseFloat(sec.dataset.ajuste || '100');
           sec.style.fontSize = f + '%';
+          // La primera vez, si sobra mucho espacio, la letra crece (hasta 140 %).
+          if (!sec.dataset.ajuste) for (let i = 0; i < 8 && sec.scrollHeight < ALTO * 0.78 && f < 140; i++) { f += 5; sec.style.fontSize = f + '%'; }
           for (let i = 0; i < 12 && sec.scrollHeight > ALTO && f > 55; i++) { f -= 5; sec.style.fontSize = f + '%'; }
           sec.dataset.ajuste = f; Reveal.layout();
         };
@@ -472,6 +474,10 @@
         const st = document.createElement('style');
         st.textContent = `.pz-dp{grid-template-columns:1.5fr 1fr!important;gap:.7em!important}
           .pz-fig svg{max-height:600px!important}
+          .pz-lt-ev{width:140px!important}.pz-lt-ev .fe{font-size:19px!important}.pz-lt-ev .ico{font-size:32px!important}
+          .d-lineaTiempo .pz-tarjeta h3{font-size:1.05em!important}.d-lineaTiempo .pz-tarjeta .num,.d-lineaTiempo .pz-tarjeta .fecha{font-size:.6em!important}
+          .d-lineaTiempo .pz-tarjeta p,.d-lineaTiempo .pz-tarjeta .resp p{font-size:.78em!important}.d-lineaTiempo .pz-tarjeta .ej,.d-lineaTiempo .pz-tarjeta .preg{font-size:.7em!important}
+          .pz-tarjeta p,.pz-tarjeta .resp p{font-size:.62em}.pz-tarjeta .ej{font-size:.56em}
           .pz-mapa{grid-template-columns:1.7fr 1fr!important}
           .pz-mapa .lugar text{font-size:14px!important}.pz-mapa .rot{font-size:12px!important}
           .reveal .slides img,.reveal .slides svg{cursor:zoom-in}
