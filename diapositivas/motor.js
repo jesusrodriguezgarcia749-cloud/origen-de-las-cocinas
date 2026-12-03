@@ -468,6 +468,25 @@
           sec.dataset.ajuste = f; Reveal.layout();
         };
         const luego = () => setTimeout(ajustar, 80);
+        // Letras más grandes en los diagramas y mapas, y lupa: un clic en una imagen o diagrama lo abre a pantalla completa.
+        const st = document.createElement('style');
+        st.textContent = `.pz-dp{grid-template-columns:1.5fr 1fr!important;gap:.7em!important}
+          .pz-fig svg{max-height:600px!important}
+          .pz-mapa{grid-template-columns:1.7fr 1fr!important}
+          .pz-mapa .lugar text{font-size:14px!important}.pz-mapa .rot{font-size:12px!important}
+          .reveal .slides img,.reveal .slides svg{cursor:zoom-in}
+          .lupa-cap{position:fixed;inset:0;z-index:99999;background:rgba(10,14,25,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:2vh 2vw}
+          .lupa-cap img,.lupa-cap svg{max-width:96vw;max-height:94vh;width:auto;height:auto;background:#F7F1E6;border-radius:6px}
+          .lupa-cap svg{width:96vw;height:94vh}
+          .lupa-cap .pz-tenue,.lupa-cap .pz-resaltar,.lupa-cap .pz{opacity:1!important;visibility:visible!important;transform:none!important}`;
+        document.head.appendChild(st);
+        document.addEventListener('click', e => {
+          const cap = document.querySelector('.lupa-cap'); if (cap) { cap.remove(); return; }
+          const el = e.target.closest('.reveal .slides img, .reveal .slides svg'); if (!el || el.closest('.qr, .no-lupa') || el.clientWidth < 120) return;
+          const c = document.createElement('div'); c.className = 'lupa-cap'; c.title = 'Clic para cerrar';
+          c.appendChild(el.cloneNode(true)); document.body.appendChild(c);
+        });
+        document.addEventListener('keydown', e => { const cap = document.querySelector('.lupa-cap'); if (cap && e.key === 'Escape') cap.remove(); }, true);
         ['ready', 'slidechanged', 'fragmentshown', 'resize'].forEach(ev => Reveal.on(ev, luego));
         document.addEventListener('keyup', luego); document.addEventListener('click', luego);
         luego();
