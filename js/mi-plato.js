@@ -6,7 +6,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { palabras, tieneCita, numsDe, refsDe, estadoEntrega, huella, gramas, porcentajeCopia, fechasApertura, wordMiPlato, ORDEN } from "./mi-plato-word.js?v=2026102901";
+import { palabras, tieneCita, numsDe, refsDe, estadoEntrega, huella, gramas, porcentajeCopia, fechasApertura, wordMiPlato, ORDEN, FINAL, seccionesFinal, tituloFinal } from "./mi-plato-word.js?v=2026120301";
 import { leerArchivo, parrafosTexto, acomodar } from "./leer-entrega.js?v=2026112601";
 
 const db = getFirestore(initializeApp(firebaseConfig));
@@ -53,13 +53,13 @@ $('#t-sin-cuenta').addEventListener('click', () => { sesion = { anon: true, nomb
 $('#t-salir').addEventListener('click', async () => { await guardarYa(); try { sessionStorage.removeItem(SESSION_KEY); } catch { /* */ } location.reload(); });
 
 const claveLocal = () => sesion.anon ? 'miplato_invitado' : `miplato_${sesion.grupoId}_${sesion.alumnoId}`;
-const vacio = () => ({ platillo: '', respuestas: {}, pasos: {}, ir: {}, refs: { libro: true, lista: [], otras: '' }, entregado: {}, copia: {}, importado: null });
+const vacio = () => ({ platillo: '', respuestas: {}, pasos: {}, ir: {}, refs: { libro: true, lista: [], otras: '' }, entregado: {}, copia: {}, importado: null, final: { titulo: '', secciones: [] } });
 
 async function entrar() {
   $('#t-acceso').hidden = true; $('#t-app').hidden = false;
   $('#t-quien').textContent = sesion.anon ? 'invitado (sin cuenta)' : sesion.nombre;
   let curso;
-  [D, curso] = await Promise.all([fetch('data/mi-plato.json?v=2026102901').then(r => r.json()), fetch('data/curso.json').then(r => r.json())]);
+  [D, curso] = await Promise.all([fetch('data/mi-plato.json?v=2026120301').then(r => r.json()), fetch('data/curso.json').then(r => r.json())]);
   APERTURA = fechasApertura(curso);
   let local = null; try { local = JSON.parse(lsGet(claveLocal()) || 'null'); } catch { local = null; }
   let remoto = null;
@@ -71,10 +71,11 @@ async function entrar() {
   const subirLocal = !sesion.anon && local && t(local) > t(remoto);   // trabajó sin que se subiera: se sube ahora
   T = Object.assign(vacio(), (t(local) > t(remoto) ? local : remoto) || local || remoto || {});
   T.refs = Object.assign({ libro: true, lista: [], otras: '' }, T.refs || {});
+  T.final = Object.assign({ titulo: '', secciones: [] }, T.final || {});
   estado(sesion.anon ? 'Se guarda solo en este dispositivo' : 'Tu avance se guarda en tu cuenta');
   if (subirLocal) { estado('Subiendo a tu cuenta el avance que estaba solo en este dispositivo…'); guardarYa(); }
   // Abre en la entrega que toca según el calendario (la Entrega 1 ya se entregó en papel el 15 de octubre).
-  entSel = entregaEnCurso();
+  entSel = hoyISO() > LIMITE.entregaFinal ? FINAL : entregaEnCurso();
   pintarTodo();
   cargarCompendio();
 }
@@ -156,18 +157,19 @@ function pintarTodo() {
       </div>
       <div id="mp-import"></div>
     </section>
-    <h3 class="mp-h3">Tu ficha tiene tres partes</h3>
-    <p class="lab-ayuda">Son las tres entregas de «Mi Plato, Mi Historia». Toca una para trabajar sus preguntas. Las preguntas de cada entrega se van abriendo conforme las vemos en clase.</p>
-    <div class="mp-pasos" id="c-ent">${ORDEN.map(tarjetaEntrega).join('')}</div>
+    <h3 class="mp-h3">Tu proyecto tiene cuatro partes</h3>
+    <p class="lab-ayuda">Las tres entregas de preguntas de «Mi Plato, Mi Historia» y, al final, tu <b>Trabajo final</b>: el ensayo completo, sin preguntas. Toca una parte para trabajarla. Todas siguen abiertas para corregir.</p>
+    <div class="mp-pasos" id="c-ent">${ORDEN.map(tarjetaEntrega).join('')}${tarjetaFinal()}</div>
     <div id="c-lista"></div>`;
   $('#mp-plat').addEventListener('input', e => { T.platillo = e.target.value; cambio(); const ck = $('#e1-checks'); if (ck && ck._checks) ck._checks(); });
   $('#mp-file').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (f) await importar(() => leerArchivo(f)); });
   $('#mp-pegar').addEventListener('click', pintarPegar);
-  $$('#c-ent .mp-paso').forEach(b => b.addEventListener('click', () => { entSel = b.dataset.e; $$('#c-ent .mp-paso').forEach(x => x.setAttribute('aria-pressed', String(x === b))); pintarGuiada(); $('#c-lista').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
-  pintarGuiada();
+  $$('#c-ent .mp-paso').forEach(b => b.addEventListener('click', () => { entSel = b.dataset.e; $$('#c-ent .mp-paso').forEach(x => x.setAttribute('aria-pressed', String(x === b))); pintarSel(); $('#c-lista').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  pintarSel();
 }
 // ---- Las tres partes de la ficha, como pasos: cuál ya pasó, cuál está en curso y cuál viene después
-const LIMITE = { entrega1: '2026-10-15', entrega2: '2026-12-03', entregaFinal: '2026-12-10' };
+const LIMITE = { entrega1: '2026-10-15', entrega2: '2026-12-03', entregaFinal: '2026-12-04', [FINAL]: '2026-12-09' };
+const pintarSel = () => (entSel === FINAL ? pintarTrabajoFinal() : pintarGuiada());
 const entregaEnCurso = () => { const h = hoyISO(); return h <= LIMITE.entrega1 ? 'entrega1' : h <= LIMITE.entrega2 ? 'entrega2' : 'entregaFinal'; };
 function tarjetaEntrega(k, i) {
   const ns = numsDe(D, k), h = ns.filter(hecha).length, ab = ns.filter(abierta), cur = entregaEnCurso(), idx = ORDEN.indexOf(k), idxCur = ORDEN.indexOf(cur);
@@ -181,8 +183,17 @@ function tarjetaEntrega(k, i) {
       <small>${etapa === 'pasada' ? 'Se entregó el 15 de octubre' : `Se entrega el ${esc(D.entregas[k].fecha.toLowerCase())}`}${etapa !== 'pasada' ? ` · ${abiertasTxt}` : ''}${est.entregada ? ' · 📬 entregada' : ''}</small></span>
     <span class="mp-paso-tag">${tag}</span><span class="mp-paso-cuenta">${h}/${ns.length}</span></button>`;
 }
+function tarjetaFinal() {
+  const F = D.trabajoFinal, est = estadoEntrega(T, D, FINAL), w = seccionesFinal(T, D).reduce((a, x) => a + palabras(x.texto), 0);
+  const actual = hoyISO() > LIMITE.entregaFinal;
+  return `<button type="button" class="mp-paso ${actual ? 'actual' : 'futura'}" aria-pressed="${entSel === FINAL}" data-e="${FINAL}">
+    <span class="mp-paso-n">4</span>
+    <span class="mp-paso-txt"><b>${esc(F.corto)}</b> · el ensayo completo, sin preguntas
+      <small>Se entrega el ${esc(F.fecha.toLowerCase())}${est.entregada ? ' · 📬 entregado' : ''}</small></span>
+    <span class="mp-paso-tag">${actual ? '✍️ Ahora' : '⏳ Al terminar las preguntas'}</span><span class="mp-paso-cuenta">${w} pal.</span></button>`;
+}
 function refrescarChips() {
-  $$('#c-ent .mp-paso').forEach(b => { const ns = numsDe(D, b.dataset.e); b.querySelector('.mp-paso-cuenta').textContent = `${ns.filter(hecha).length}/${ns.length}`; });
+  $$('#c-ent .mp-paso').forEach(b => { if (b.dataset.e === FINAL) { b.querySelector('.mp-paso-cuenta').textContent = `${seccionesFinal(T, D).reduce((a, x) => a + palabras(x.texto), 0)} pal.`; return; } const ns = numsDe(D, b.dataset.e); b.querySelector('.mp-paso-cuenta').textContent = `${ns.filter(hecha).length}/${ns.length}`; });
 }
 
 // ======================================================= importar la Entrega 1
@@ -433,6 +444,74 @@ function pintarFinal(ent, cuerpo, ir) {
   const r0 = $('#e1-rev'); r0._checks = rev; r0.id = 'e1-rev'; const ck = document.createElement('span'); ck.id = 'e1-checks'; ck.hidden = true; ck._checks = rev; cuerpo.appendChild(ck);
   $('#e1-ant').addEventListener('click', () => ir(NS.length - 1));
   $('#e1-word').addEventListener('click', async () => { await guardarYa(); await wordMiPlato(T, D, ent, sesion.anon ? '' : sesion.nombre); });
+  rev();
+}
+
+// ======================================================= Trabajo final: el ensayo completo, sin preguntas
+const sinPreguntas = t => String(t || '').split(/\n+/).map(x => x.trim()).filter(x => x && !/^\d{1,2}\.\s*¿/.test(x)).join('\n\n');
+function pintarTrabajoFinal() {
+  const F = D.trabajoFinal, S = F.secciones;
+  T.final.secciones = S.map((_, i) => T.final.secciones[i] || '');
+  const est = estadoEntrega(T, D, FINAL);
+  $('#c-lista').innerHTML = `<div class="t-entrega"><b>${esc(F.nombre)}</b> · ${esc(F.fecha)}<p>${esc(F.req)}</p>
+      <p>Cómo hacerlo: en cada parte toca <b>«🧩 Juntar mis respuestas»</b> y la plataforma pone ahí tus respuestas de esas preguntas. Después <b>reescríbelas como un solo texto</b>: quita lo que se repite, une las ideas con conectores y que se lea de corrido, <b>sin las preguntas</b>. Si quieres corregir una respuesta, ábrela en «Mis respuestas de esta parte». <b>Todo se guarda solo.</b>${est.entregada ? ` <span class="t-entregada">${est.modificada ? '✏️ Entregado y modificado después' : '📬 Entregado'} el ${new Date(est.t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}</span>` : ''}</p></div>
+    <article class="t-preg e1">
+      <label class="e1-sub"><span><b>Título de tu trabajo</b><small>Si lo dejas vacío, se llama «Mi Plato, Mi Historia: ${esc((T.platillo || 'mi platillo').trim())}».</small></span>
+        <input id="tf-titulo" type="text" maxlength="140" class="t-resp" placeholder="${esc(tituloFinal({ platillo: T.platillo }))}" value="${esc(T.final.titulo || '')}"></label>
+      ${S.map((s, i) => `<section class="tf-sec" data-i="${i}">
+        <h4 class="e1-h">${i + 1}. ${esc(s.titulo)} <small class="tf-pal" id="tf-pal-${i}"></small></h4>
+        <p class="lab-ayuda">${esc(s.guia)} <i>Sale de ${s.nums.length === 1 ? 'la pregunta' : 'las preguntas'} ${s.nums.join(', ')}.</i></p>
+        <details class="tf-orig"><summary>📝 Mis respuestas de esta parte (puedes corregirlas aquí)</summary>
+          ${s.nums.map(n => { const p = D.preguntas.find(x => x.n === n); return `<label class="e1-sub"><span><b>${n}. ${esc(p.titulo)}</b><small>${esc(p.texto)}</small></span><textarea class="t-resp" rows="5" data-r="${n}">${esc(T.respuestas[n] || '')}</textarea></label>`; }).join('')}
+        </details>
+        <button type="button" class="btn-lab-l" data-juntar="${i}">🧩 Juntar mis respuestas</button>
+        <textarea class="t-resp tf-texto" rows="12" data-s="${i}" placeholder="Aquí va esta parte de tu ensayo, escrita de corrido y sin preguntas.">${esc(T.final.secciones[i])}</textarea>
+      </section>`).join('')}
+      <p class="t-nota">Tus referencias son las mismas de tu ficha: revísalas o agrega más en <b>Entrega final → 📚 Referencias y Word</b>. Pide al menos ${F.minRefs}.</p>
+      <h4 class="e1-h">Antes de entregar</h4><ul class="e1-checks" id="tf-rev"></ul>
+      <button type="button" class="btn-lab e1-word" id="tf-word">⬇ Descargar mi Trabajo final en Word</button>
+      <p class="t-nota">Sale con la portada oficial del ITES y en formato APA 7, con tus secciones como apartados y tus referencias al final.</p>
+      <div class="t-entregar" id="tf-entregar"></div>
+    </article>`;
+  const cuenta = i => { const w = palabras(T.final.secciones[i]); $('#tf-pal-' + i).textContent = `· ${w} palabra${w === 1 ? '' : 's'}`; };
+  S.forEach((_, i) => cuenta(i));
+  $('#tf-titulo').addEventListener('input', e => { T.final.titulo = e.target.value; cambio(); rev(); });
+  $$('#c-lista textarea[data-r]').forEach(ta => ta.addEventListener('input', () => { T.respuestas[+ta.dataset.r] = ta.value; cambio(); }));
+  $$('#c-lista textarea[data-s]').forEach(ta => ta.addEventListener('input', () => { const i = +ta.dataset.s; T.final.secciones[i] = ta.value; cambio(); cuenta(i); rev(); refrescarChips(); }));
+  $$('#c-lista [data-juntar]').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.juntar, ta = $(`#c-lista textarea[data-s="${i}"]`);
+    const txt = S[i].nums.map(n => sinPreguntas(T.respuestas[n])).filter(Boolean).join('\n\n');
+    if (!txt) { alert('Todavía no tienes respuestas en estas preguntas. Escríbelas primero en «Mis respuestas de esta parte».'); return; }
+    if (ta.value.trim() && !confirm('Esta parte ya tiene texto. ¿Reemplazarlo con tus respuestas? Lo que escribiste aquí se borra.')) return;
+    ta.value = txt; T.final.secciones[i] = txt; cambio(); cuenta(i); rev(); refrescarChips(); ta.focus();
+  }));
+  const rev = () => {
+    const sec = seccionesFinal(T, D), cortas = sec.map((x, i) => [i, palabras(x.texto)]).filter(([, w]) => w < F.minPalabras).map(([i]) => i + 1);
+    const conPreg = sec.map((x, i) => [i, x.texto]).filter(([, t]) => /¿[^?]{8,}\?/.test(t)).map(([i]) => i + 1);
+    const sinCita = sec.map((x, i) => [i, x.texto]).filter(([i, t]) => i > 0 && i < sec.length - 1 && !tieneCita(t)).map(([i]) => i + 1);
+    const tot = sec.reduce((a, x) => a + palabras(x.texto), 0), nr = refsDe(T, D).length;
+    const L = [
+      [!cortas.length, cortas.length ? `Partes con menos de ${F.minPalabras} palabras: ${cortas.join(', ')}` : 'Todas las partes tienen texto'],
+      [!conPreg.length, conPreg.length ? `Todavía hay preguntas escritas en la parte ${conPreg.join(', ')}: conviértelas en texto` : 'Sin preguntas: se lee como ensayo'],
+      [!sinCita.length, sinCita.length ? `Partes sin ninguna cita (Autor, año): ${sinCita.join(', ')}` : 'Cada parte del desarrollo tiene al menos una cita'],
+      [nr >= F.minRefs, `${nr} referencia${nr === 1 ? '' : 's'}${nr >= F.minRefs ? '' : ` · te faltan ${F.minRefs - nr} para el mínimo de ${F.minRefs}`}`],
+      [true, `En total: ${tot} palabras`],
+    ];
+    $('#tf-rev').innerHTML = L.map(([ok, txt]) => `<li class="${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${esc(txt)}</li>`).join('');
+    const e = estadoEntrega(T, D, FINAL), fecha = t => new Date(t).toLocaleString('es-MX', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    $('#tf-entregar').innerHTML = e.entregada
+      ? `<p class="${e.modificada ? 't-aviso' : 't-bien'}">${e.modificada ? `✏️ Entregaste el ${fecha(e.t)}, pero cambiaste tu trabajo después. Si ya terminaste, vuelve a entregar.` : `📬 Entregaste el ${fecha(e.t)}. Tu maestro ya puede descargarlo. Si cambias algo, tendrás que volver a entregar.`}</p>${e.modificada ? '<button type="button" class="btn-lab" id="tf-entregar-btn">📬 Volver a entregar</button>' : ''}`
+      : `<p class="lab-ayuda">Cuando termines, entrega tu Trabajo final: tu maestro verá la fecha y podrá descargarlo.</p><button type="button" class="btn-lab" id="tf-entregar-btn">📬 Entregar mi Trabajo final</button>`;
+    const b = $('#tf-entregar-btn');
+    if (b) b.addEventListener('click', async () => {
+      if (sesion.anon) { alert('Para entregar necesitas entrar con tu nombre y PIN (sin cuenta solo se guarda en este dispositivo).'); return; }
+      const pend = L.filter(([ok]) => !ok).length;
+      if (!confirm(pend ? `Tienes ${pend} punto${pend === 1 ? '' : 's'} pendiente${pend === 1 ? '' : 's'} en la lista. ¿Entregar de todos modos?` : '¿Entregar tu Trabajo final? Tu maestro verá la fecha y podrá descargarlo.')) return;
+      T.entregado = T.entregado || {}; T.entregado[FINAL] = { t: Date.now(), huella: huella(T, D, FINAL) };
+      cambio(); await guardarYa(); rev(); refrescarChips();
+    });
+  };
+  $('#tf-word').addEventListener('click', async () => { await guardarYa(); await wordMiPlato(T, D, FINAL, sesion.anon ? '' : sesion.nombre); });
   rev();
 }
 

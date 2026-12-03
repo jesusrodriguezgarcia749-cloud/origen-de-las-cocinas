@@ -534,7 +534,7 @@
    ],
    "independiente": [
     "Repaso individual con los juegos de la plataforma, la Cronología general y el Glosario.",
-    "Terminar las preguntas 21 a 23 de Mi Plato, Mi Historia (hasta el jueves 10 de diciembre)."
+    "Preguntas 21 a 23 de Mi Plato, Mi Historia hoy a las 23:59; Trabajo final (ensayo completo) hasta el miércoles 9 de diciembre."
    ],
    "proyecto": [],
    "evaluacion": [
@@ -594,6 +594,13 @@
    "detalle": "Ficha completa con las preguntas 1 a 20, en la plataforma hasta las 23:59 (se recorrió una semana para que no coincida con los exámenes). Vale 15 de los 40 puntos del proyecto."
   },
   {
+   "tipo": "entrega",
+   "fecha": "2026-12-04",
+   "titulo": "Preguntas 21 a 23 de Mi Plato, Mi Historia",
+   "fechaTexto": "Viernes 4 de diciembre",
+   "detalle": "Las preguntas 21 a 23 en el Taller de Mi Plato, hasta las 23:59. Con ellas tu ficha queda completa para armar el Trabajo final."
+  },
+  {
    "tipo": "examen",
    "fecha": "2026-12-09",
    "titulo": "Examen Final",
@@ -601,11 +608,11 @@
    "detalle": "Examen escrito que integra los cuatro temas del curso."
   },
   {
-   "tipo": "entrega",
-   "fecha": "2026-12-10",
-   "titulo": "Entrega final del proyecto «Mi Plato, Mi Historia»",
-   "fechaTexto": "Jueves 10 de diciembre",
-   "detalle": "Las preguntas 21 a 23, por escrito en la plataforma, hasta las 23:59. Ya no hay exposición. Vale 10 de los 40 puntos del proyecto."
+   "fecha": "2026-12-09",
+   "titulo": "Trabajo final de Mi Plato, Mi Historia",
+   "fechaTexto": "Miércoles 9 de diciembre",
+   "detalle": "El ensayo completo, sin preguntas, en el Taller de Mi Plato (parte 4, «Trabajo final»), hasta las 23:59. Vale 10 de los 40 puntos del proyecto.",
+   "tipo": "entrega"
   },
   {
    "tipo": "aviso",
@@ -670,12 +677,12 @@
    },
    {
     "clave": "entregaFinal",
-    "nombre": "Entrega final · Preguntas 21 a 23 por escrito",
-    "fecha": "2026-12-10",
-    "fechaTexto": "Jueves 10 de diciembre, hasta las 23:59",
+    "nombre": "Entrega final · Trabajo final (ensayo completo)",
+    "fecha": "2026-12-09",
+    "fechaTexto": "Miércoles 9 de diciembre, hasta las 23:59",
     "puntos": 10,
     "temas": "Curso completo",
-    "requisito": "Responde por escrito en la plataforma las preguntas 21 a 23 y entrega tu ficha completa (1 a 23) hasta el jueves 10 de diciembre a las 23:59. Ya no hay exposición.",
+    "requisito": "Responde las preguntas 21 a 23 (hasta el viernes 4 de diciembre) y después convierte tus 23 respuestas en un solo ensayo con sentido, sin preguntas, con introducción, conclusión y referencias en APA. Se entrega en el Taller de Mi Plato, parte 4, hasta el miércoles 9 de diciembre a las 23:59. Ya no hay exposición.",
     "preguntas": [
      "¿los ingredientes originales de mi platillo siguen siendo igual de accesibles o sustentables de producir hoy que hace 100+ años?",
      "si tuviera que servir este platillo hoy en un restaurante, ¿qué le cambiaría sin perder su esencia histórica?",
@@ -828,29 +835,29 @@
   },
   {
    "id": "entrega-final",
-   "nombre": "Entrega final del proyecto (preguntas 21 a 23)",
+   "nombre": "Trabajo final del proyecto (ensayo completo)",
    "criterios": [
     [
-     "Respuestas completas",
-     "Responde las preguntas 21 a 23 con ideas propias y desarrolladas.",
-     "Responde, pero de forma breve o general.",
-     "Falta alguna respuesta."
+     "Texto con sentido",
+     "Se lee de corrido, sin preguntas, con introducción, desarrollo y conclusión bien unidos.",
+     "Se nota que son respuestas pegadas o quedan preguntas.",
+     "Es la ficha de preguntas sin cambios."
     ],
     [
      "Uso del curso",
-     "Conecta su platillo con al menos dos temas del curso.",
-     "Menciona el curso de forma general.",
+     "Conecta su platillo con los cuatro temas del curso, con datos y ejemplos.",
+     "Usa el curso de forma general.",
      "No conecta con el curso."
     ],
     [
-     "Reflexión final",
-     "Explica con claridad qué aprendió que no sabía al inicio.",
-     "La reflexión es breve o general.",
-     "No hay reflexión."
+     "Conclusión y reflexión",
+     "Explica con claridad qué aprendió y qué le deja como profesional.",
+     "La conclusión es breve o general.",
+     "No hay conclusión."
     ],
     [
      "Fuentes y presentación",
-     "Cita sus fuentes en APA y entrega la ficha completa (1 a 23) sin errores de ortografía.",
+     "Cita en el texto y lista al menos cuatro referencias en APA, sin errores de ortografía.",
      "Fuentes incompletas o algunos errores.",
      "Sin fuentes o con muchos errores."
     ]

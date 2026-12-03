@@ -333,7 +333,7 @@ async function vistaAsistencia(ctx) {
 const ENTREGAS = [
   { id: 'entrega1', titulo: 'Entrega 1', sub: '15 pts' },
   { id: 'entrega2', titulo: 'Entrega 2', sub: '15 pts' },
-  { id: 'entregaFinal', titulo: 'Entrega final', sub: '10 pts' },
+  { id: 'entregaFinal', titulo: 'Trabajo final', sub: '10 pts' },
 ];
 
 async function vistaProyecto(ctx) {

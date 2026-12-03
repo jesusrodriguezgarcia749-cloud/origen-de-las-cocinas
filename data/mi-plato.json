@@ -31,8 +31,8 @@
   "entregaFinal": {
    "nombre": "Entrega final · Preguntas 21 a 23",
    "corto": "Entrega final",
-   "fecha": "Jueves 10 de diciembre, hasta las 23:59",
-   "req": "Las preguntas 21 a 23. El Word sale con tu ficha completa (1 a 23). Ya no hay exposición: se califica lo que entregas por escrito.",
+   "fecha": "Viernes 4 de diciembre, hasta las 23:59",
+   "req": "Las preguntas 21 a 23. Con ellas tu ficha queda completa (1 a 23) y ya puedes armar tu Trabajo final.",
    "hasta": 23,
    "minRefs": 3,
    "entregar": true,
@@ -601,5 +601,81 @@
    ],
    "pista": ""
   }
- ]
+ ],
+ "trabajoFinal": {
+  "nombre": "Trabajo final · Versión final del ensayo",
+  "corto": "Trabajo final",
+  "fecha": "Miércoles 9 de diciembre, hasta las 23:59",
+  "req": "Tu ensayo completo, sin preguntas: tus 23 respuestas convertidas en un solo texto con sentido, de principio a fin, con introducción y conclusión, citas y referencias en APA. Vale los 10 puntos de la entrega final.",
+  "minPalabras": 120,
+  "minRefs": 4,
+  "archivo": "Trabajo_final",
+  "secciones": [
+   {
+    "titulo": "Introducción",
+    "nums": [
+     1
+    ],
+    "guia": "Presenta tu platillo, por qué lo elegiste y de qué trata tu trabajo. Termina diciendo qué vas a contar en las siguientes partes."
+   },
+   {
+    "titulo": "Origen e historia",
+    "nums": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "guia": "Cuenta la historia de tu platillo en orden: su técnica, su parentesco con Roma, su época, el intercambio colombino y la tecnología de la cocina. Une las ideas con conectores («además», «por eso», «siglos después»)."
+   },
+   {
+    "titulo": "Sabores, ocasiones y creencias",
+    "nums": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "guia": "Explica cómo sabe, cuándo y con quién se come, qué deja ver de su época, qué normas o ritos lo rodean y qué corriente actual lo toca."
+   },
+   {
+    "titulo": "Geografía y rutas",
+    "nums": [
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "guia": "Ubica tu platillo en el mundo: su región, lo propio y lo adoptado, las rutas de sus ingredientes, la influencia de Asia y sus versiones."
+   },
+   {
+    "titulo": "La comida y el poder",
+    "nums": [
+     18,
+     19,
+     20
+    ],
+    "guia": "Relaciónalo con la identidad, con las cortes o la mesa del pueblo y con los restaurantes y sus leyendas."
+   },
+   {
+    "titulo": "Mi platillo hoy",
+    "nums": [
+     21,
+     22
+    ],
+    "guia": "Habla de sus ingredientes hoy (acceso y sustentabilidad) y de cómo lo servirías en un restaurante."
+   },
+   {
+    "titulo": "Conclusión",
+    "nums": [
+     23
+    ],
+    "guia": "Cierra con lo que aprendiste: qué sabes ahora de tu platillo que no sabías al principio y qué te deja como futuro profesional de la cocina."
+   }
+  ]
+ }
 }

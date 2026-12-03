@@ -24,8 +24,19 @@ export function textosDe(T, D, ent) {
   const hasta = hastaDe(D, ent), r = T.respuestas || {};
   return D.preguntas.filter(p => p.n <= hasta).map(p => [p.n, r[p.n] || '']);
 }
+// Trabajo final: el ensayo completo, sin preguntas, en secciones (T.final.secciones[i]).
+export const FINAL = 'trabajoFinal';
+export function seccionesFinal(T, D) {
+  const F = T.final || {}, S = (D.trabajoFinal || {}).secciones || [];
+  return S.map((s, i) => ({ titulo: s.titulo, texto: String((F.secciones || [])[i] || '') }));
+}
+export function tituloFinal(T) { const t = String((T.final || {}).titulo || '').trim(); return t || `Mi Plato, Mi Historia: ${(T.platillo || '').trim() || 'mi platillo'}`; }
 // Huella del texto entregado: si cambia después de entregar, el docente lo ve.
 export function huella(T, D, ent) {
+  if (ent === FINAL) {
+    const s = tituloFinal(T) + '|' + seccionesFinal(T, D).map(x => x.texto.replace(/\s+/g, ' ').trim()).join('|') + '|' + refsDe(T, D).join('|');
+    let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36);
+  }
   const s = textosDe(T, D, ent).map(([, t]) => String(t).replace(/\s+/g, ' ').trim()).join('|') + '|' + refsDe(T, D).join('|') + '|' + (T.platillo || '');
   let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36);
 }
@@ -55,6 +66,18 @@ export function fechasApertura(curso) {
 }
 
 export async function wordMiPlato(T, D, ent, nombre, { soloBlob = false } = {}) {
+  if (ent === FINAL) {
+    const refs = refsDe(T, D);
+    return descargarAPA({
+      titulo: tituloFinal(T), autor: nombre || '',
+      programa: 'Licenciatura en Artes Culinarias y Negocios Gastronómicos', institucion: 'ITES René Descartes',
+      curso: 'Origen de las Cocinas', docente: 'Mtro. Jesús Rodríguez García',
+      secciones: seccionesFinal(T, D).map(x => ({ titulo: x.titulo, parrafos: x.texto.split(/\n+/).filter(t => t.trim()) })),
+      referencias: refs.length ? refs : ['Agrega aquí tus referencias en APA 7, en orden alfabético y con sangría francesa.'],
+      archivo: `Mi_Plato_Mi_Historia_${D.trabajoFinal.archivo}_${slugArchivo(nombre || 'borrador')}`,
+      soloBlob,
+    });
+  }
   const E = D.entregas[ent], refs = refsDe(T, D), plat = (T.platillo || '').trim();
   return descargarAPA({
     titulo: `Mi Plato, Mi Historia: ${plat || 'mi platillo'}`,

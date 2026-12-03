@@ -342,3 +342,10 @@ html[data-theme="dark"] .t-paso-n { color: #8fb8e0; }
 
 .e1-rehacer { margin: .8rem 0; }
 .e1-rehacer[open] summary { margin-bottom: .6rem; }
+/* Trabajo final */
+.tf-sec { border-top: 1.5px solid var(--line); padding-top: .8rem; margin-top: 1rem; }
+.tf-sec .tf-texto { width: 100%; min-height: 14rem; margin-top: .5rem; line-height: 1.55; }
+.tf-pal { font-weight: 500; color: var(--muted, #6b6355); font-size: .85em; }
+.tf-orig { margin: .4rem 0 .6rem; }
+.tf-orig summary { cursor: pointer; font-weight: 600; }
+.tf-orig textarea { width: 100%; }
