@@ -466,9 +466,14 @@ const sinPreguntas = t => String(t || '').split(/\n+/).map(x => x.trim()).filter
 function pintarTrabajoFinal() {
   const F = D.trabajoFinal, S = F.secciones;
   T.final.secciones = S.map((_, i) => T.final.secciones[i] || '');
+  // El trabajo completo aparece ya armado: cada parte vacía se llena con sus respuestas (sin las preguntas). El alumno solo corrige.
+  const juntar = i => S[i].nums.map(n => sinPreguntas(T.respuestas[n])).filter(Boolean).join('\n\n');
+  let lleno = false;
+  S.forEach((_, i) => { if (!T.final.secciones[i].trim()) { const t = juntar(i); if (t) { T.final.secciones[i] = t; lleno = true; } } });
+  if (lleno) cambio();
   const est = estadoEntrega(T, D, FINAL);
   $('#c-lista').innerHTML = `<div class="t-entrega"><b>${esc(F.nombre)}</b> · ${esc(F.fecha)}<p>${esc(F.req)}</p>
-      <p>Cómo hacerlo: en cada parte toca <b>«🧩 Juntar mis respuestas»</b> y la plataforma pone ahí tus respuestas de esas preguntas. Después <b>reescríbelas como un solo texto</b>: quita lo que se repite, une las ideas con conectores y que se lea de corrido, <b>sin las preguntas</b>. Si quieres corregir una respuesta, ábrela en «Mis respuestas de esta parte». <b>Todo se guarda solo.</b>${est.entregada ? ` <span class="t-entregada">${est.modificada ? '✏️ Entregado y modificado después' : '📬 Entregado'} el ${new Date(est.t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}</span>` : ''}</p></div>
+      <p><b>Tu trabajo ya está armado abajo</b> con tus 23 respuestas, sin las preguntas, en siete partes. Ahora <b>léelo de principio a fin y corrige lo que haga falta</b>: quita lo que se repite, une las ideas con conectores («además», «por eso», «siglos después») y que se lea de corrido, como un solo ensayo. <b>Todo se guarda solo.</b> Si quieres empezar una parte de nuevo con tus respuestas, toca «🧩 Volver a poner mis respuestas».${est.entregada ? ` <span class="t-entregada">${est.modificada ? '✏️ Entregado y modificado después' : '📬 Entregado'} el ${new Date(est.t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}</span>` : ''}</p></div>
     <article class="t-preg e1">
       <label class="e1-sub"><span><b>Título de tu trabajo</b><small>Si lo dejas vacío, se llama «Mi Plato, Mi Historia: ${esc((T.platillo || 'mi platillo').trim())}».</small></span>
         <input id="tf-titulo" type="text" maxlength="140" class="t-resp" placeholder="${esc(tituloFinal({ platillo: T.platillo }))}" value="${esc(T.final.titulo || '')}"></label>
@@ -478,7 +483,7 @@ function pintarTrabajoFinal() {
         <details class="tf-orig"><summary>📝 Mis respuestas de esta parte (puedes corregirlas aquí)</summary>
           ${s.nums.map(n => { const p = D.preguntas.find(x => x.n === n); return `<label class="e1-sub"><span><b>${n}. ${esc(p.titulo)}</b><small>${esc(p.texto)}</small></span><textarea class="t-resp" rows="5" data-r="${n}">${esc(T.respuestas[n] || '')}</textarea></label>`; }).join('')}
         </details>
-        <button type="button" class="btn-lab-l" data-juntar="${i}">🧩 Juntar mis respuestas</button>
+        <button type="button" class="btn-lab-l" data-juntar="${i}">🧩 Volver a poner mis respuestas</button>
         <textarea class="t-resp tf-texto" rows="12" data-s="${i}" placeholder="Aquí va esta parte de tu ensayo, escrita de corrido y sin preguntas.">${esc(T.final.secciones[i])}</textarea>
       </section>`).join('')}
       <p class="t-nota">Tus referencias son las mismas de tu ficha: revísalas o agrega más en <b>Entrega final → 📚 Referencias y Word</b>. Pide al menos ${F.minRefs}.</p>
@@ -494,9 +499,9 @@ function pintarTrabajoFinal() {
   $$('#c-lista textarea[data-s]').forEach(ta => ta.addEventListener('input', () => { const i = +ta.dataset.s; T.final.secciones[i] = ta.value; cambio(); cuenta(i); rev(); refrescarChips(); }));
   $$('#c-lista [data-juntar]').forEach(b => b.addEventListener('click', () => {
     const i = +b.dataset.juntar, ta = $(`#c-lista textarea[data-s="${i}"]`);
-    const txt = S[i].nums.map(n => sinPreguntas(T.respuestas[n])).filter(Boolean).join('\n\n');
+    const txt = juntar(i);
     if (!txt) { alert('Todavía no tienes respuestas en estas preguntas. Escríbelas primero en «Mis respuestas de esta parte».'); return; }
-    if (ta.value.trim() && !confirm('Esta parte ya tiene texto. ¿Reemplazarlo con tus respuestas? Lo que escribiste aquí se borra.')) return;
+    if (ta.value.trim() && !confirm('¿Reemplazar esta parte con tus respuestas originales? Lo que corregiste aquí se borra.')) return;
     ta.value = txt; T.final.secciones[i] = txt; cambio(); cuenta(i); rev(); refrescarChips(); ta.focus();
   }));
   const rev = () => {
