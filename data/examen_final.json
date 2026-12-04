@@ -1,10 +1,38 @@
 {
  "parcial": "final",
- "titulo": "Examen Final — Integrador de los 4 temas de Origen de las Cocinas",
+ "titulo": "Examen Final — 20 preguntas de la cocina profesional (4.5), 10 del Parcial 1 y 10 del Parcial 2",
  "config": {
   "preguntasPorExamen": 40,
   "minutos": 60,
-  "seleccion": "por_subtema"
+  "seleccion": "por_subtema",
+  "bloques": [
+   {
+    "nombre": "Parcial 1 (Temas 1 y 2)",
+    "subtemas": [
+     "1",
+     "2"
+    ],
+    "n": 10
+   },
+   {
+    "nombre": "Parcial 2 (Tema 3 y 4.1 a 4.4)",
+    "subtemas": [
+     "3",
+     "4.1",
+     "4.2",
+     "4.3",
+     "4.4"
+    ],
+    "n": 10
+   },
+   {
+    "nombre": "La cocina profesional (4.5)",
+    "subtemas": [
+     "4.5"
+    ],
+    "n": 20
+   }
+  ]
  },
  "reactivos": [
   {
@@ -1854,6 +1882,604 @@
    ],
    "explicacion": "Roma y la cocina refinada.",
    "id": "fin-121"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué periodo se consolidó la profesionalización sistemática del oficio de cocinero?",
+   "opciones": [
+    "A mediados del siglo XVII, en la corte de Luis XIV",
+    "A finales del siglo XIX y principios del XX",
+    "Después de la Segunda Guerra Mundial",
+    "En la segunda mitad del siglo XX, con la televisión"
+   ],
+   "correcta": 1,
+   "explicacion": "Se consolidó a finales del siglo XIX y principios del XX, con Escoffier.",
+   "id": "fin-4501"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo era conocido Auguste Escoffier en su tiempo?",
+   "opciones": [
+    "El padre de la nouvelle cuisine y de la cocina ligera",
+    "El rey de las salsas de Lyon y de la cocina burguesa",
+    "El emperador de los chefs, y chef de los emperadores",
+    "El cocinero del pueblo francés y de las fondas de París"
+   ],
+   "correcta": 2,
+   "explicacion": "Así lo llamaban: «emperador de los chefs, y chef de los emperadores».",
+   "id": "fin-4502"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "Antes de Escoffier, ¿cómo se aprendía casi siempre el oficio de cocinero?",
+   "opciones": [
+    "En escuelas públicas de cocina abiertas por el rey de Francia",
+    "Con libros de texto oficiales que repartía cada gremio",
+    "Por observación y repetición dentro de una cocina concreta",
+    "Por correspondencia, con lecciones que llegaban en revistas"
+   ],
+   "correcta": 2,
+   "explicacion": "Se aprendía de maestro a aprendiz, mirando y repitiendo; por eso el conocimiento no circulaba.",
+   "id": "fin-4503"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué problema resolvió la codificación de Escoffier?",
+   "opciones": [
+    "Que el conocimiento no circulaba entre cocinas, ciudades o países",
+    "Que faltaban ingredientes americanos en las cocinas de Europa",
+    "Que los restaurantes de París todavía no tenían un menú escrito",
+    "Que las cocinas de los grandes hoteles de lujo todavía no tenían estufas de gas"
+   ],
+   "correcta": 0,
+   "explicacion": "Al poner las técnicas por escrito, el conocimiento pudo enseñarse y circular.",
+   "id": "fin-4504"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la brigada de cocina?",
+   "opciones": [
+    "Un concurso de cocina por equipos que se celebra cada año en Lyon",
+    "Una jerarquía de puestos con funciones claramente delimitadas",
+    "El grupo de meseros y sumilleres que atiende el comedor del hotel",
+    "Una asociación de chefs franceses que certifica a los restaurantes"
+   ],
+   "correcta": 1,
+   "explicacion": "La brigada organiza la cocina en puestos, cada uno con su función.",
+   "id": "fin-4505"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "En la brigada, ¿qué hace el chef de cocina?",
+   "opciones": [
+    "Prepara las salsas, los fondos y los salteados de toda la carta",
+    "Dirige: decide el menú, hace los pedidos y responde por el personal",
+    "Prepara la repostería, las masas y el pan que se sirve en el comedor",
+    "Ayuda en todas las estaciones de la cocina mientras aprende el oficio"
+   ],
+   "correcta": 1,
+   "explicacion": "El chef de cocina no tiene estación propia: coordina toda la cocina.",
+   "id": "fin-4506"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué significa «sous» en el puesto de sous-chef?",
+   "opciones": [
+    "Junto a",
+    "Encima de",
+    "Debajo de",
+    "Antes de"
+   ],
+   "correcta": 2,
+   "explicacion": "«Sous» quiere decir «debajo de»: es el segundo al mando, debajo del chef.",
+   "id": "fin-4507"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué puesto de la brigada prepara las salsas, los fondos y los salteados?",
+   "opciones": [
+    "Saucier",
+    "Rôtisseur",
+    "Garde-manger",
+    "Entremetier"
+   ],
+   "correcta": 0,
+   "explicacion": "El saucier, considerado el puesto de más prestigio de la brigada.",
+   "id": "fin-4508"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué puesto de la brigada se encarga de los pescados y mariscos?",
+   "opciones": [
+    "Pâtissier",
+    "Poissonnier",
+    "Saucier",
+    "Commis"
+   ],
+   "correcta": 1,
+   "explicacion": "El poissonnier; por ejemplo, prepara el fumet.",
+   "id": "fin-4509"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué puesto de la brigada se encarga de los asados, la parrilla y las frituras?",
+   "opciones": [
+    "Entremetier",
+    "Garde-manger",
+    "Rôtisseur",
+    "Poissonnier"
+   ],
+   "correcta": 2,
+   "explicacion": "El rôtisseur.",
+   "id": "fin-4510"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué puesto de la brigada prepara las verduras, sopas, huevos y guarniciones?",
+   "opciones": [
+    "Entremetier",
+    "Saucier",
+    "Pâtissier",
+    "Rôtisseur"
+   ],
+   "correcta": 0,
+   "explicacion": "El entremetier.",
+   "id": "fin-4511"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué puesto de la brigada se encarga de la cocina fría y la despensa?",
+   "opciones": [
+    "Commis",
+    "Poissonnier",
+    "Sous-chef",
+    "Garde-manger"
+   ],
+   "correcta": 3,
+   "explicacion": "El garde-manger: ensaladas, terrinas y embutidos.",
+   "id": "fin-4512"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué puesto de la brigada prepara la repostería, las masas y el pan?",
+   "opciones": [
+    "Saucier",
+    "Pâtissier",
+    "Entremetier",
+    "Garde-manger"
+   ],
+   "correcta": 1,
+   "explicacion": "El pâtissier.",
+   "id": "fin-4513"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Quiénes son los commis en la brigada?",
+   "opciones": [
+    "Los jefes de cada estación, que responden por lo que sale de ella",
+    "Los meseros que llevan los platos desde el pase hasta el comedor",
+    "Los ayudantes que aprenden rotando por las estaciones",
+    "Los inspectores que revisan la higiene antes de cada servicio"
+   ],
+   "correcta": 2,
+   "explicacion": "Así empieza casi todo cocinero profesional.",
+   "id": "fin-4514"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "caso",
+   "pregunta": "En un restaurante con brigada, el pescado del día sale con un fumet. ¿Qué estación responde por él?",
+   "opciones": [
+    "Rôtisseur",
+    "Garde-manger",
+    "Poissonnier",
+    "Pâtissier"
+   ],
+   "correcta": 2,
+   "explicacion": "Pescados, mariscos y fumet son del poissonnier.",
+   "id": "fin-4515"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "caso",
+   "pregunta": "Un restaurante necesita terrinas y ensaladas para un banquete. ¿A qué estación de la brigada le toca?",
+   "opciones": [
+    "Garde-manger",
+    "Saucier",
+    "Entremetier",
+    "Rôtisseur"
+   ],
+   "correcta": 0,
+   "explicacion": "La cocina fría es del garde-manger.",
+   "id": "fin-4516"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "caso",
+   "pregunta": "El chef de cocina se enferma el día de un banquete. Según la brigada, ¿quién toma el mando?",
+   "opciones": [
+    "El saucier, por ser el puesto de más prestigio",
+    "El sous-chef, el segundo al mando",
+    "El commis con más años en la cocina",
+    "El jefe de meseros"
+   ],
+   "correcta": 1,
+   "explicacion": "El sous-chef supervisa a los jefes de partida y toma el mando cuando el chef no está.",
+   "id": "fin-4517"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "caso",
+   "pregunta": "Si se enferma el saucier, la cocina no se detiene. Según lo visto en clase, ¿por qué?",
+   "opciones": [
+    "Porque el chef de cocina deja el pase y prepara personalmente todas las salsas del día",
+    "Porque ese día las salsas se compran hechas a un proveedor de la ciudad",
+    "Porque cada puesto tiene funciones claras y técnicas escritas que otro cocinero puede cubrir",
+    "Porque en la brigada nadie tiene una función fija y todos los cocineros hacen de todo durante el servicio"
+   ],
+   "correcta": 2,
+   "explicacion": "La cocina dejó de depender de un genio irrepetible: se volvió un sistema que se puede enseñar.",
+   "id": "fin-4518"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "Siglos antes de Escoffier, ¿qué cocina de palacio ya se organizaba por estaciones?",
+   "opciones": [
+    "La del Topkapi otomano",
+    "La de los thermopolia de Pompeya",
+    "La de Le Cordon Bleu",
+    "La de Delmonico's en Nueva York"
+   ],
+   "correcta": 0,
+   "explicacion": "El Topkapi ya organizaba por estaciones; Escoffier lo puso por escrito.",
+   "id": "fin-4519"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿De dónde viene el nombre «Cordon Bleu»?",
+   "opciones": [
+    "De la cinta azul de la insignia de una orden de caballeros de 1578",
+    "Del color del uniforme que usaban los cocineros de la corte de Versalles",
+    "De una salsa de color azul que Escoffier inventó para el hotel Savoy",
+    "Del apellido de la periodista que fundó la escuela en París en 1895"
+   ],
+   "correcta": 0,
+   "explicacion": "La orden la creó Enrique III de Francia en 1578; sus banquetes se conocían como «Cordon Bleu».",
+   "id": "fin-4520"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué oficio tenía Marthe Distel, fundadora de Le Cordon Bleu?",
+   "opciones": [
+    "Cocinera de la corte",
+    "Maestra de repostería",
+    "Periodista",
+    "Dueña de un restaurante"
+   ],
+   "correcta": 2,
+   "explicacion": "Era periodista: lanzó la revista La Cuisinière Cordon Bleu.",
+   "id": "fin-4521"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué tamaño tiene hoy Le Cordon Bleu?",
+   "opciones": [
+    "Una sola escuela en París",
+    "Más de 35 institutos en 20 países",
+    "Diez escuelas en Francia",
+    "Una escuela en cada país de Europa"
+   ],
+   "correcta": 1,
+   "explicacion": "Creció hasta sumar más de 35 institutos en 20 países.",
+   "id": "fin-4522"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué escuela consolidó en 1946 el modelo de educación culinaria formal en el ámbito anglosajón?",
+   "opciones": [
+    "Le Cordon Bleu",
+    "El Culinary Institute of America",
+    "La escuela de Paul Bocuse en Lyon",
+    "La Academia de Escoffier en Londres"
+   ],
+   "correcta": 1,
+   "explicacion": "El Culinary Institute of America, hoy estándar en cualquier escuela de gastronomía.",
+   "id": "fin-4523"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué año estudió Julia Child en Le Cordon Bleu?",
+   "opciones": [
+    "1895",
+    "1946",
+    "1950",
+    "1987"
+   ],
+   "correcta": 2,
+   "explicacion": "Estudió en París en 1950; después llevó la cocina francesa a la televisión.",
+   "id": "fin-4524"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué programa de televisión hizo famosa a Julia Child en 1963?",
+   "opciones": [
+    "Kitchen Confidential",
+    "The French Chef",
+    "Le Guide Culinaire",
+    "Parts Unknown"
+   ],
+   "correcta": 1,
+   "explicacion": "The French Chef convirtió la cocina francesa en fenómeno de masas.",
+   "id": "fin-4525"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué aportó Anthony Bourdain a la difusión de la cocina?",
+   "opciones": [
+    "Fundó en 1946 el Culinary Institute of America con un modelo anglosajón",
+    "Inventó la brigada moderna de cocina para los grandes hoteles de Nueva York",
+    "Unió la crónica gastronómica con el periodismo de viajes",
+    "Creó la primera revista de cocina con clases para sus suscriptores"
+   ],
+   "correcta": 2,
+   "explicacion": "Presentó la comida callejera con el mismo respeto que la alta cocina.",
+   "id": "fin-4526"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "Durante más de un siglo, ¿a qué quedaron relegadas casi siempre las mujeres en la alta cocina?",
+   "opciones": [
+    "A la dirección de la brigada y del pase",
+    "A la repostería y a roles de menor visibilidad",
+    "A los asados, la parrilla y las frituras",
+    "A la enseñanza en las escuelas de cocina de París"
+   ],
+   "correcta": 1,
+   "explicacion": "La alta cocina se construyó como un espacio casi exclusivamente masculino.",
+   "id": "fin-4527"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es la paradoja de las mujeres en la cocina que plantea el libro?",
+   "opciones": [
+    "Inventaron la brigada de cocina, pero nunca pudieron dirigir una en un hotel",
+    "La cocina doméstica se les asignó a ellas, pero la profesional se les cerró",
+    "Fundaron casi todas las escuelas de cocina, pero no podían estudiar en ellas",
+    "Ganaron el Bocuse d'Or desde su primera edición, pero no podían abrir restaurantes"
+   ],
+   "correcta": 1,
+   "explicacion": "La cocina de casa era «de mujeres», pero la alta cocina pagada fue casi solo de hombres.",
+   "id": "fin-4528"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué reconoció la UNESCO en 2010?",
+   "opciones": [
+    "El washoku japonés y el kimjang coreano, la preparación del kimchi",
+    "La cocina tradicional mexicana, la francesa y la dieta mediterránea",
+    "La brigada de Escoffier como forma de organizar las cocinas del mundo",
+    "El Bocuse d'Or como competencia oficial de las cocinas nacionales"
+   ],
+   "correcta": 1,
+   "explicacion": "Las tres en 2010; el washoku fue en 2013.",
+   "id": "fin-4529"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué confirma que la UNESCO reconozca cocinas completas como patrimonio?",
+   "opciones": [
+    "Que solo la alta cocina de los grandes restaurantes merece protegerse",
+    "Que una cocina es una práctica cultural completa, no solo un recetario",
+    "Que las recetas tradicionales deben registrarse como marcas comerciales",
+    "Que los chefs más famosos de cada país son patrimonio de la humanidad"
+   ],
+   "correcta": 1,
+   "explicacion": "Una cocina no es solo un conjunto de recetas.",
+   "id": "fin-4530"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cada cuánto y dónde se celebra el Bocuse d'Or?",
+   "opciones": [
+    "Cada año en París",
+    "Cada cuatro años en Nueva York",
+    "Cada dos años en Lyon",
+    "Cada dos años en Londres"
+   ],
+   "correcta": 2,
+   "explicacion": "Lo fundó Paul Bocuse en 1987.",
+   "id": "fin-4531"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "Hoy, ¿qué requisito es estándar para operar legalmente un establecimiento gastronómico?",
+   "opciones": [
+    "Un diploma de Le Cordon Bleu o de otra escuela con sede en París",
+    "Una certificación de manejo higiénico de alimentos",
+    "Haber competido al menos una vez en el Bocuse d'Or en Lyon",
+    "Una brigada completa con los nueve puestos de Escoffier"
+   ],
+   "correcta": 1,
+   "explicacion": "Las certificaciones de higiene son requisito estándar.",
+   "id": "fin-4532"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "Según el libro, ¿cuál es la razón última por la que hoy existe una licenciatura en gastronomía?",
+   "opciones": [
+    "La invención de la televisión y de los programas de cocina",
+    "La profesionalización de la cocina iniciada por Escoffier",
+    "La llegada de los ingredientes de América a las cocinas de Europa",
+    "El reconocimiento de la cocina mexicana por la UNESCO en 2010"
+   ],
+   "correcta": 1,
+   "explicacion": "La sistematización de Escoffier es la razón directa de que exista esta licenciatura.",
+   "id": "fin-4533"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "verdadero_falso",
+   "pregunta": "El saucier se considera el puesto de más prestigio de la brigada.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Verdadero: salsas, fondos y salteados.",
+   "id": "fin-4534"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "verdadero_falso",
+   "pregunta": "En la brigada de Escoffier, el chef de cocina tiene su propia estación de cocina fría.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Falso: el chef de cocina no tiene estación propia; coordina. La cocina fría es del garde-manger.",
+   "id": "fin-4535"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "verdadero_falso",
+   "pregunta": "Marthe Distel fue una de las grandes chefs de cocina en línea de su época.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Falso: su papel fue empresarial y editorial, no de cocina en línea.",
+   "id": "fin-4536"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "relacionar",
+   "pregunta": "Relaciona cada puesto de la brigada con su estación.",
+   "pares": [
+    {
+     "izquierda": "Saucier",
+     "derecha": "Salsas y fondos"
+    },
+    {
+     "izquierda": "Poissonnier",
+     "derecha": "Pescados y mariscos"
+    },
+    {
+     "izquierda": "Garde-manger",
+     "derecha": "Cocina fría y despensa"
+    },
+    {
+     "izquierda": "Pâtissier",
+     "derecha": "Repostería y pan"
+    }
+   ],
+   "explicacion": "Cada jefe de partida responde por lo que sale de su estación.",
+   "id": "fin-4537"
+  },
+  {
+   "subtema": "4.5",
+   "tipo": "relacionar",
+   "pregunta": "Relaciona cada año con lo que pasó.",
+   "pares": [
+    {
+     "izquierda": "1895",
+     "derecha": "Nace Le Cordon Bleu en París"
+    },
+    {
+     "izquierda": "1946",
+     "derecha": "Nace el Culinary Institute of America"
+    },
+    {
+     "izquierda": "1963",
+     "derecha": "Julia Child estrena The French Chef"
+    },
+    {
+     "izquierda": "1987",
+     "derecha": "Paul Bocuse funda el Bocuse d'Or"
+    }
+   ],
+   "explicacion": "La línea del tiempo de la cocina profesional.",
+   "id": "fin-4538"
   }
+ ],
+ "gemelos": [
+  [
+   "fin-083",
+   "fin-4521"
+  ],
+  [
+   "fin-085",
+   "fin-4523",
+   "fin-113"
+  ],
+  [
+   "fin-084",
+   "fin-4525"
+  ],
+  [
+   "fin-086",
+   "fin-4531"
+  ],
+  [
+   "fin-087",
+   "fin-4527",
+   "fin-4528",
+   "fin-4536"
+  ],
+  [
+   "fin-109",
+   "fin-4505"
+  ],
+  [
+   "fin-4508",
+   "fin-4537",
+   "fin-4534"
+  ],
+  [
+   "fin-4509",
+   "fin-4515"
+  ],
+  [
+   "fin-4512",
+   "fin-4516"
+  ],
+  [
+   "fin-4524",
+   "fin-4538"
+  ],
+  [
+   "fin-4525",
+   "fin-4538"
+  ]
  ]
 }

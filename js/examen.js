@@ -76,7 +76,20 @@ function barajarConSemilla(arr, semilla) {
 // a cada subtema le toca una parte proporcional a cuántas preguntas tiene
 // en el banco (reparto por mayores residuos). Así cada alumno recibe un
 // examen distinto, pero todos con el mismo peso de cada subtema.
+// Si el banco trae «bloques» (por ejemplo: 10 del Parcial 1, 10 del Parcial 2 y 20 de un tema), a cada
+// bloque le tocan exactamente sus preguntas, y dentro de cada bloque se reparten por subtema.
 function elegirReactivos(banco, n, semilla) {
+  const B = banco.config?.bloques;
+  if (!Array.isArray(B) || !B.length) return elegirPorSubtema(banco, n, semilla);
+  const de = (r, pref) => pref.some(p => r.subtema === p || String(r.subtema).startsWith(p + '.'));
+  const elegidos = [];
+  B.forEach((b, i) => {
+    const sub = { ...banco, reactivos: banco.reactivos.filter(r => de(r, b.subtemas)) };
+    elegidos.push(...elegirPorSubtema(sub, Math.min(b.n, sub.reactivos.length), (semilla + (i + 1) * 104729) % 233280 || 1));
+  });
+  return barajarConSemilla(elegidos, semilla);
+}
+function elegirPorSubtema(banco, n, semilla) {
   const todos = banco.reactivos.map(r => r.id);
   if (banco.config?.seleccion !== 'por_subtema' || n >= todos.length) return barajarConSemilla(todos, semilla).slice(0, n);
   const grupos = new Map();
