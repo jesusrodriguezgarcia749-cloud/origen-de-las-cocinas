@@ -2827,9 +2827,9 @@ function jvFallos() {
     const f = d && d.fallosHoy; if (!f || f.fecha !== hoy || !Array.isArray(f.l)) return;
     f.l.forEach(({ t, n }) => { if (!t) return; const e = M.get(t) || { t, al: 0, n: 0 }; e.al++; e.n += n || 1; M.set(t, e); });
   });
-  const top = [...M.values()].sort((a, b) => b.al - a.al || b.n - a.n).slice(0, 5);
+  const top = jvFallosDatos().slice(0, 5);
   if (!top.length) return '';
-  return `<div class="jv-fallos"><h4>❌ Las más falladas hoy</h4><ol>${top.map(e => `<li><span>${escaparHTML(e.t)}</span> <small>· la falló${e.al === 1 ? '' : 'ron'} ${e.al} alumno${e.al === 1 ? '' : 's'}${e.n > e.al ? ` (${e.n} veces)` : ''}</small></li>`).join('')}</ol><p class="field-hint">Detente en estas al explicar las diapositivas.</p></div>`;
+  return `<div class="jv-fallos"><h4>❌ Las más falladas hoy</h4><ol>${top.map(e => `<li><span>${escaparHTML(e.t)}</span> <small>· la falló${e.al === 1 ? '' : 'ron'} ${e.al} alumno${e.al === 1 ? '' : 's'}${e.n > e.al ? ` (${e.n} veces)` : ''}</small>${e.r ? `<br><small class="jv-ok">✅ ${escaparHTML(e.r)}</small>` : ''}</li>`).join('')}</ol><p class="field-hint">Detente en estas al explicar las diapositivas.</p></div>`;
 }
 function jvPintar() {
   if (!JV.on || JV.modo !== 'juegos') return;
@@ -2839,8 +2839,10 @@ function jvPintar() {
   if (!caja.querySelector('#jv-grid') || !sel) caja.innerHTML = `
     <div class="jv-cab"><label class="field-label" for="jv-sel">Juego</label>
       <select id="jv-sel" class="jv-sel">${J.map(a => `<option value="${a.id}" ${a.id === JV.juego ? 'selected' : ''}>${escaparHTML(a.tema)} · ${a.icono} ${escaparHTML(a.nombre)}</option>`).join('')}</select>
-      <button type="button" class="chip-mon" id="jv-podio">🏆 Proyectar ranking en vivo</button></div>
-    <p class="mon-resumen" id="jv-res"></p><div id="jv-fallos"></div><div class="jv-grid" id="jv-grid"></div>
+      <button type="button" class="chip-mon" id="jv-podio">🏆 Proyectar ranking en vivo</button>
+      <button type="button" class="chip-mon" id="jv-resumen">📊 Resumen del juego</button>
+      <button type="button" class="chip-mon" id="jv-repaso">🔁 Repasar las falladas</button></div>
+    <p class="mon-resumen" id="jv-res"></p><div id="jv-fallos"></div><div id="jv-apoyo"></div><div class="jv-grid" id="jv-grid"></div>
     <p class="field-hint">Se actualiza solo. No cuenta para calificación: sirve para ver quién está participando. «Sin actividad» = lleva más de 3 minutos sin responder. Solo cuenta lo de hoy.</p>`;
   document.getElementById('jv-res').innerHTML = `<b>${escaparHTML(act.nombre)}</b> · ${JV_ORDEN.filter(k => cuenta(k)).map(k => `${JV_EST[k][0]} ${cuenta(k)} ${JV_EST[k][1].toLowerCase()}`).join(' · ')}`;
   document.getElementById('jv-grid').innerHTML = filas.map(({ a, d, e }) => {
@@ -2849,9 +2851,13 @@ function jvPintar() {
     if (e === 'jugando' || e === 'quieto') det = `${escaparHTML(d.nivel || '')} · pregunta ${Math.min(i + 1, n || i + 1)}${n ? ` de ${n}` : ''}<div class="jv-barra"><i style="width:${pct}%"></i></div>✅ ${d.bien || 0} · ❌ ${d.malos || 0}${d.reto ? ` · ⭐ ${d.pts || 0} pts` : ''}`;
     else if (e === 'termino') det = `${escaparHTML(d.nivel || '')}: <b>${d.bien || 0} de ${d.n || 0}</b>${d.reto ? ` · ⭐ ${d.pts || 0} pts` : ''}<br><small>${typeof d.rondas === 'number' ? d.rondas : 1} ronda${(typeof d.rondas === 'number' ? d.rondas : 1) === 1 ? '' : 's'}${d['mejor_' + d.nivelId] ? ` · su mejor: ${escaparHTML(d['mejor_' + d.nivelId])}` : ''}</small>`;
     else if (e === 'sin' && d && d.ultimoMs) det = `<small>Última vez: ${new Date(d.ultimoMs).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}</small>`;
-    return `<div class="jv-card jv-${e}"><div class="jv-nom">${escaparHTML(a.nombre)}</div><div class="jv-est">${JV_EST[e][0]} ${JV_EST[e][1]}${e !== 'sin' && d ? ` <small>· ${jvHace(d.ultimoMs)}</small>` : ''}</div>${det ? `<div class="jv-det">${det}</div>` : ''}</div>`;
+    return `<div class="jv-card jv-${e}" data-al="${a.id}" role="button" tabindex="0" title="Toca para ver qué falló"><div class="jv-nom">${escaparHTML(a.nombre)}</div><div class="jv-est">${JV_EST[e][0]} ${JV_EST[e][1]}${e !== 'sin' && d ? ` <small>· ${jvHace(d.ultimoMs)}</small>` : ''}</div>${det ? `<div class="jv-det">${det}</div>` : ''}</div>`;
   }).join('') || '<p class="empty-inline">Este grupo no tiene alumnos.</p>';
   document.getElementById('jv-fallos').innerHTML = jvFallos();
+  document.getElementById('jv-apoyo').innerHTML = jvApoyo();
+  const gr = document.getElementById('jv-grid'); if (!gr.dataset.ok) { gr.dataset.ok = '1'; gr.addEventListener('click', ev => { const c = ev.target.closest('[data-al]'); if (c) jvDetalle(c.dataset.al); }); }
+  const rs = document.getElementById('jv-resumen'); if (!rs.dataset.ok) { rs.dataset.ok = '1'; rs.addEventListener('click', jvResumen); }
+  const rp = document.getElementById('jv-repaso'); if (!rp.dataset.ok) { rp.dataset.ok = '1'; rp.addEventListener('click', () => jvRepaso(0)); }
   const s = document.getElementById('jv-sel'); if (!s.dataset.ok) { s.dataset.ok = '1'; s.addEventListener('change', () => { JV.juego = s.value; jvSuscribir(); }); }
   const p = document.getElementById('jv-podio'); if (!p.dataset.ok) { p.dataset.ok = '1'; p.addEventListener('click', jvPodio); }
   if (JV.proy) jvPintarProy();
@@ -2867,7 +2873,7 @@ function jvMarca(d) {
   if (d.estado === 'termino' && d.n) return { marca: d.reto ? d.pts || 0 : (d.bien || 0) * 100, bien: d.bien || 0, n: d.n, nivel: d.nivel || '', jugando: false };
   return null;
 }
-function jvPodio() { JV.proy = true; jvPintarProy(); }
+function jvPodio() { JV.vista = null; JV.proy = true; jvPintarProy(); }
 function jvPintarProy() {
   const ov = document.getElementById('jv-proy'); if (!JV.proy || !ov) return;
   const J = jvJuegos(), act = J.find(x => x.id === JV.juego) || J[0];
@@ -2883,7 +2889,89 @@ function jvPintarProy() {
   ov.hidden = false;
   document.getElementById('jv-cerrar').addEventListener('click', () => { JV.proy = false; ov.hidden = true; });
 }
-document.addEventListener('keydown', e => { const ov = document.getElementById('jv-proy'); if (e.key === 'Escape' && ov && !ov.hidden) { ov.hidden = true; JV.proy = false; } });
+document.addEventListener('keydown', e => { const ov = document.getElementById('jv-proy'); if (e.key === 'Escape' && ov && !ov.hidden) { ov.hidden = true; JV.proy = false; JV.vista = null; } });
+// ---- Resumen del juego, repaso de las falladas y detalle por alumno (4 de diciembre)
+// Usa lo que cada alumno ya manda: su mejor ronda de hoy (hoy), su última ronda y sus fallos de hoy
+// (fallosHoy: pregunta, veces, respuesta correcta, lo que eligió y explicación).
+function jvFallosDatos() {
+  const hoy = new Date().toLocaleDateString('en-CA'), M = new Map();
+  Object.values(JV.datos).forEach(d => {
+    const f = d && d.fallosHoy; if (!f || f.fecha !== hoy || !Array.isArray(f.l)) return;
+    f.l.forEach(({ t, n, r, e, x }) => {
+      if (!t) return; const o = M.get(t) || { t, al: 0, n: 0, r: '', x: '', el: new Map() };
+      o.al++; o.n += n || 1; if (r && !o.r) o.r = r; if (x && !o.x) o.x = x; if (e) o.el.set(e, (o.el.get(e) || 0) + 1); M.set(t, o);
+    });
+  });
+  return [...M.values()].sort((a, b) => b.al - a.al || b.n - a.n);
+}
+// Rendimiento de hoy de un alumno: su mejor ronda terminada (aciertos de cuántas).
+function jvRend(d) {
+  if (!d || !jvEsHoy(d.ultimoMs)) return null;
+  const hoy = new Date().toLocaleDateString('en-CA'), h = d.hoy && d.hoy.fecha === hoy && d.hoy.n ? d.hoy : null;
+  if (h) return { bien: h.bien || 0, n: h.n, pct: Math.round(100 * (h.bien || 0) / h.n) };
+  if (d.estado === 'termino' && d.n) return { bien: d.bien || 0, n: d.n, pct: Math.round(100 * (d.bien || 0) / d.n) };
+  return null;
+}
+function jvApoyo() {
+  const L = jvFilas().map(f => ({ ...f, r: jvRend(f.d) })).filter(f => f.r && f.r.pct < 60).sort((a, b) => a.r.pct - b.r.pct);
+  if (!L.length) return '';
+  return `<details class="jv-apoyo"><summary>🤝 Para acercarte (solo tú lo ves): ${L.length} alumno${L.length === 1 ? '' : 's'} con menos de 6 de 10</summary>
+    <ul>${L.map(f => `<li><b>${escaparHTML(f.a.nombre)}</b> · ${f.r.bien} de ${f.r.n} (${f.r.pct} %)</li>`).join('')}</ul></details>`;
+}
+function jvAbrir(html, leer = true) {
+  const ov = document.getElementById('jv-proy'); if (!ov) return;
+  JV.proy = false; ov.classList.toggle('jv-leer', leer);
+  ov.innerHTML = `<button type="button" class="btn" id="jv-cerrar" style="position:absolute;top:18px;right:18px">Cerrar ✕</button>${html}`;
+  ov.hidden = false;
+  document.getElementById('jv-cerrar').addEventListener('click', () => { JV.vista = null; ov.hidden = true; });
+}
+function jvResumen() {
+  JV.vista = 'resumen';
+  const J = jvJuegos(), act = J.find(x => x.id === JV.juego) || J[0], filas = jvFilas();
+  const entraron = filas.filter(f => f.e !== 'sin').length, rend = filas.map(f => jvRend(f.d)).filter(Boolean);
+  const prom = rend.length ? Math.round(rend.reduce((s, r) => s + r.pct, 0) / rend.length) : null;
+  const top = filas.map(f => ({ ...f, m: jvMarca(f.d) })).filter(f => f.m && f.m.marca > 0).sort((x, y) => y.m.marca - x.m.marca).slice(0, 3);
+  const fal = jvFallosDatos().slice(0, 5);
+  jvAbrir(`<div class="jv-res">
+    <p class="jv-p-kicker">${escaparHTML(act.tema)} · Resumen del juego</p><h2 class="jv-p-tit">${act.icono} ${escaparHTML(act.nombre)}</h2>
+    <div class="jv-res-num"><div><b>${entraron}</b><span>jugaron</span></div><div><b>${rend.length}</b><span>terminaron una ronda</span></div><div><b>${prom === null ? '—' : prom + ' %'}</b><span>de aciertos en promedio</span></div></div>
+    ${top.length ? `<h3>🏆 El podio</h3><ol class="jv-podio jv-podio-c">${top.map((f, k) => `<li><span class="jv-med">${['🥇', '🥈', '🥉'][k]}</span><b>${escaparHTML(f.a.nombre)}</b><em>${f.m.marca} pts<small>${f.m.bien} de ${f.m.n}</small></em></li>`).join('')}</ol>` : ''}
+    ${fal.length ? `<h3>❌ Las que más fallaron</h3><ol class="jv-res-fal">${fal.map(o => `<li><p class="jv-rf-q">${escaparHTML(o.t)} <small>· ${o.al} alumno${o.al === 1 ? '' : 's'}</small></p>${o.r ? `<p class="jv-rf-r">✅ ${escaparHTML(o.r)}</p>` : ''}${o.x ? `<p class="jv-rf-x">${escaparHTML(o.x)}</p>` : ''}</li>`).join('')}</ol>
+      <p><button type="button" class="btn btn-primary" id="jv-ir-repaso">🔁 Repasar las falladas una por una</button></p>` : '<p class="jv-p-vacio">Nadie ha fallado todavía. ¡Excelente!</p>'}
+  </div>`);
+  const b = document.getElementById('jv-ir-repaso'); if (b) b.addEventListener('click', () => jvRepaso(0));
+}
+function jvRepaso(k, ver = false) {
+  JV.vista = 'repaso';
+  const L = jvFallosDatos(); if (!L.length) { jvAbrir('<p class="jv-p-vacio">Nadie ha fallado todavía.</p>', false); return; }
+  k = Math.max(0, Math.min(k, L.length - 1)); const o = L[k];
+  const comun = [...o.el.entries()].sort((a, b) => b[1] - a[1])[0];
+  jvAbrir(`<div class="jv-rep">
+    <p class="jv-p-kicker">Repaso de las falladas · ${k + 1} de ${L.length}</p>
+    <p class="jv-rep-q">${escaparHTML(o.t)}</p>
+    <p class="jv-rep-m">La fallaron ${o.al} alumno${o.al === 1 ? '' : 's'}${comun ? ` · lo que más eligieron: <b>${escaparHTML(comun[0])}</b>` : ''}</p>
+    ${ver ? `<div class="jv-rep-r"><p>✅ ${escaparHTML(o.r || 'Revisa la respuesta en el juego')}</p>${o.x ? `<p class="jv-rf-x">${escaparHTML(o.x)}</p>` : ''}</div>` : '<p class="jv-rep-piensa">🤔 ¿Cuál es la respuesta correcta? Díganla en voz alta.</p>'}
+    <div class="jv-rep-nav"><button type="button" class="btn" id="jv-r-ant" ${k === 0 ? 'disabled' : ''}>← Anterior</button>
+      ${ver ? '' : '<button type="button" class="btn btn-primary" id="jv-r-ver">Mostrar respuesta</button>'}
+      <button type="button" class="btn" id="jv-r-sig" ${k === L.length - 1 ? 'disabled' : ''}>Siguiente →</button></div>
+  </div>`, false);
+  document.getElementById('jv-r-ant').addEventListener('click', () => jvRepaso(k - 1));
+  document.getElementById('jv-r-sig').addEventListener('click', () => jvRepaso(k + 1));
+  const v = document.getElementById('jv-r-ver'); if (v) v.addEventListener('click', () => jvRepaso(k, true));
+}
+function jvDetalle(id) {
+  JV.vista = 'detalle';
+  const a = alumnosCache.find(x => x.id === id), d = JV.datos[id], hoy = new Date().toLocaleDateString('en-CA');
+  const J = jvJuegos(), act = J.find(x => x.id === JV.juego) || J[0], r = jvRend(d);
+  const L = d && d.fallosHoy && d.fallosHoy.fecha === hoy && Array.isArray(d.fallosHoy.l) ? [...d.fallosHoy.l].sort((x, y) => (y.n || 1) - (x.n || 1)) : [];
+  const rondas = d && jvEsHoy(d.ultimoMs) ? (typeof d.rondas === 'number' ? d.rondas : d.estado === 'termino' ? 1 : 0) : 0;
+  jvAbrir(`<div class="jv-det-al">
+    <p class="jv-p-kicker">${escaparHTML(act.nombre)} · Detalle del alumno</p><h2 class="jv-p-tit" style="font-size:2rem">${escaparHTML(a ? a.nombre : '')}</h2>
+    <p>${JV_EST[jvEstado(d)][0]} ${JV_EST[jvEstado(d)][1]} · ${rondas} ronda${rondas === 1 ? '' : 's'} hoy${r ? ` · su mejor ronda: <b>${r.bien} de ${r.n}</b> (${r.pct} %)` : ''}</p>
+    ${L.length ? `<h3>Las que falló hoy</h3><ol class="jv-res-fal">${L.map(o => `<li><p class="jv-rf-q">${escaparHTML(o.t)}${(o.n || 1) > 1 ? ` <small>· ${o.n} veces</small>` : ''}</p>${o.e ? `<p class="jv-rf-e">❌ Eligió: ${escaparHTML(o.e)}</p>` : ''}${o.r ? `<p class="jv-rf-r">✅ ${escaparHTML(o.r)}</p>` : ''}</li>`).join('')}</ol>` : '<p class="jv-p-vacio">Hoy no ha fallado ninguna en este juego.</p>'}
+  </div>`);
+}
+
 
 // ---- Tareas individuales en vivo (fichas y fusión): quién está escribiendo, cuánto lleva y quién ya entregó
 const tiTareas = () => TEMAS_TAREAS.flatMap(t => t.acts.filter(a => a.tipo === 'ficha' || a.tipo === 'fusion').map(a => ({ ...a, tema: t.tema, fecha: t.fecha })));

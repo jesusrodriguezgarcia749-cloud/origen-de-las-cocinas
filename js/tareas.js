@@ -49,14 +49,20 @@ function reportarJuego(d) {
 }
 // Preguntas que el alumno falló hoy en el juego (para «Las más falladas» del Monitor). La lista se reemplaza completa.
 const textoItem = (x, html) => String(html || (x && (x.q || x.n || x.t || x.p || x.pregunta || x.nombre)) || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
-function registrarFallo(x, html) {
+// Además de la pregunta, guarda la respuesta correcta (r), lo que eligió el alumno (e) y la explicación (x),
+// para el resumen y el repaso de las falladas del Monitor.
+const sinHTML = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+function registrarFallo(x, html, extra = {}) {
   if (!sesion || !JUEGO) return;
   const t = textoItem(x, html); if (!t) return;
   const f = new Date().toLocaleDateString('en-CA'), k = `jv_fallos_${sesion.alumnoId}_${JUEGO}_${f}`;
   let m = {}; try { m = JSON.parse(lsGet(k) || '{}'); } catch { /* */ }
-  m[t] = (m[t] || 0) + 1; lsSet(k, JSON.stringify(m));
-  reportarJuego({ fallosHoy: { fecha: f, l: Object.entries(m).map(([tt, n]) => ({ t: tt, n })) } });
+  const prev = typeof m[t] === 'number' ? { n: m[t] } : (m[t] || { n: 0 });
+  m[t] = { n: (prev.n || 0) + 1, r: sinHTML(extra.r) || prev.r || '', e: sinHTML(extra.e) || prev.e || '', x: sinHTML(extra.x || (x && x.x)) || prev.x || '' };
+  lsSet(k, JSON.stringify(m));
+  reportarJuego({ fallosHoy: { fecha: f, l: Object.entries(m).map(([tt, o]) => ({ t: tt, n: o.n || 1, r: o.r || '', e: o.e || '', x: o.x || '' })) } });
 }
+const textoOpcion = (P, v) => { const o = (P && P.opciones || []).find(z => z.v === v); return o ? o.t : ''; };
 // La mejor ronda del día (para el ranking en vivo): 100 puntos por acierto, o los puntos del modo reto.
 function hoyDe(marca, info) {
   const f = new Date().toLocaleDateString('en-CA'), k = `jv_hoy_${JUEGO}_${f}`, prev = Number(lsGet(k) || -1);
@@ -476,7 +482,7 @@ function actAporto(cont) {
     const q = quedan(); parar();
     const x = items[i], ok = r === x.r;
     $$('.ap-bot', cont).forEach(b => { b.disabled = true; if (b.dataset.r === x.r) b.classList.add('ok'); else if (b.dataset.r === r) b.classList.add('mal'); });
-    if (ok) { bien++; racha++; mejorRacha = Math.max(mejorRacha, racha); if (reto) pts += 100 + Math.round(10 * q); } else { racha = 0; fallos.push(x); registrarFallo(x); }
+    if (ok) { bien++; racha++; mejorRacha = Math.max(mejorRacha, racha); if (reto) pts += 100 + Math.round(10 * q); } else { racha = 0; fallos.push(x); const lbl = z => z === 'a' ? 'Ya estaba en México antes de 1521' : 'Llegó a México desde 1521'; registrarFallo(x, null, { r: lbl(x.r), e: r === null ? 'Se le acabó el tiempo' : lbl(r) }); }
     reportarJuego({ estado: 'jugando', i: i + 1, bien, malos: i + 1 - bien, pts });
     const tit = r === null ? `⏱ Se acabó el tiempo: ${esc(x.n)} ${x.r === 'a' ? 'ya estaba en México' : 'llegó desde 1521'}.` : ok ? '¡Correcto!' : `No: ${esc(x.n)} ${x.r === 'a' ? 'ya estaba en México antes de 1521' : 'llegó a México desde 1521'}.`;
     // experto: si llegó y acertó, ¿de qué continente es originario?
@@ -735,7 +741,7 @@ function juegoPreguntas(cont, C) {
     const q = reto ? Math.max(0, SEG - (Date.now() - t0) / 1000) : 0; parar();
     const x = items[i], ok = v !== null && P.correctas.includes(v);
     $$('.jp-op', cont).forEach(b => { b.disabled = true; if (P.correctas.includes(b.dataset.v)) b.classList.add('ok'); else if (b.dataset.v === v) b.classList.add('mal'); });
-    if (ok) { bien++; racha++; mejorRacha = Math.max(mejorRacha, racha); if (reto) pts += 100 + Math.round(10 * q); } else { malos++; racha = 0; fallos.push(x); registrarFallo(x, P && P.carta); }
+    if (ok) { bien++; racha++; mejorRacha = Math.max(mejorRacha, racha); if (reto) pts += 100 + Math.round(10 * q); } else { malos++; racha = 0; fallos.push(x); registrarFallo(x, P && P.carta, { r: (P && P.correctas || []).map(c => sinHTML(textoOpcion(P, c))).join(' / '), e: v === null ? 'Se le acabó el tiempo' : textoOpcion(P, v) }); }
     reportarJuego({ estado: 'jugando', i: i + 1, bien, malos, pts });
     const tit = v === null ? '⏱ Se acabó el tiempo.' : ok ? (C.bien ? C.bien(x, bien) : '¡Correcto!') : (C.mal ? C.mal(x, malos) : 'No es esa.');
     $('#ap-fb').innerHTML = `<div class="aviso ${ok ? 'ok' : 'mal'}"><strong>${tit}</strong>${C.explicar(x, ok)}</div><div id="jp-extra"></div><button class="btn-at" id="ap-sig" type="button">${terminado() || i + 1 >= items.length ? 'Ver resultado' : 'Siguiente →'}</button>`;

@@ -909,3 +909,22 @@ html[data-theme="dark"] .ct-cat-si { color:#8FD19E; } html[data-theme="dark"] .c
 .sug-chip { border: 1.5px solid var(--sage, #6E8B5E); background: #EEF4EA; color: #2F4A25; border-radius: 999px; padding: 5px 12px; font-weight: 600; font-size: .85rem; cursor: pointer; white-space: nowrap; }
 .sug-chip b { font-size: 1rem; }
 .td-cat.si:hover { background: #FBEDEA; color: #9B3328; border-color: #9B3328; }
+
+/* Monitor de juegos: resumen, repaso de falladas y detalle por alumno */
+.jv-card[data-al]{cursor:pointer}.jv-card[data-al]:hover{box-shadow:0 0 0 2px #C9A04A}
+.jv-ok{color:#2E7D4F;font-weight:600}
+.jv-apoyo{background:#F3F6FF;border-left:4px solid #2E4A8C;border-radius:10px;padding:8px 14px;margin:0 0 12px}.jv-apoyo summary{cursor:pointer;font-weight:700}.jv-apoyo ul{margin:.4rem 0 0}
+.jv-res,.jv-det-al{max-width:900px;margin:0 auto;text-align:center}
+.jv-res h3,.jv-det-al h3{font-family:Fraunces,Georgia,serif;font-size:1.6rem;margin:1.4rem 0 .6rem}
+.jv-res-num{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.jv-res-num div{background:#fff;border:1px solid #E2DACB;border-radius:16px;padding:.8rem 1.4rem;min-width:160px}
+.jv-res-num b{display:block;font-size:2.6rem;color:#1F6F8B}.jv-res-num span{font-size:1rem;color:#5C5A55}
+.jv-podio-c{margin:0 auto}
+.jv-res-fal{text-align:left;display:grid;gap:.7rem;padding-left:1.6em;margin:0 auto;max-width:860px}
+.jv-res-fal li{background:#fff;border:1px solid #E2DACB;border-radius:12px;padding:.6rem 1rem;font-size:1.15rem}
+.jv-rf-q{font-weight:700;margin:0}.jv-rf-r{color:#2E7D4F;font-weight:700;margin:.3rem 0 0}.jv-rf-e{color:#b3261e;margin:.3rem 0 0}.jv-rf-x{color:#4A4740;margin:.3rem 0 0;font-size:.95em}
+.jv-rep{max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.jv-rep-q{font-family:Fraunces,Georgia,serif;font-size:clamp(1.8rem,4.4vw,3.2rem);font-weight:700;margin:0;line-height:1.2}
+.jv-rep-m{font-size:1.3rem;color:#5C5A55;margin:0}.jv-rep-piensa{font-size:1.6rem;margin:0}
+.jv-rep-r{background:#EEF8F1;border:2px solid #9FD3B4;border-radius:16px;padding:1rem 1.6rem}.jv-rep-r p{margin:.2rem 0;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;color:#2E7D4F}.jv-rep-r .jv-rf-x{font-size:1.3rem;font-weight:400;color:#3A3833}
+.jv-rep-nav{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}.jv-rep-nav .btn{font-size:1.15rem;padding:.7rem 1.4rem}
