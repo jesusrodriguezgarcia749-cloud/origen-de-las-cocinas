@@ -928,3 +928,18 @@ html[data-theme="dark"] .ct-cat-si { color:#8FD19E; } html[data-theme="dark"] .c
 .jv-rep-m{font-size:1.3rem;color:#5C5A55;margin:0}.jv-rep-piensa{font-size:1.6rem;margin:0}
 .jv-rep-r{background:#EEF8F1;border:2px solid #9FD3B4;border-radius:16px;padding:1rem 1.6rem}.jv-rep-r p{margin:.2rem 0;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;color:#2E7D4F}.jv-rep-r .jv-rf-x{font-size:1.3rem;font-weight:400;color:#3A3833}
 .jv-rep-nav{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}.jv-rep-nav .btn{font-size:1.15rem;padding:.7rem 1.4rem}
+
+/* Monitor agrupado */
+.mon-oculto{display:none!important}
+.mon-grupo{display:inline-flex;flex-direction:column;gap:6px;vertical-align:top;margin:0 6px 6px 0}
+.mon-grupo-sel{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid #D9D2C3;background:#fff;max-width:280px}
+.mon-grupo:not(.activo) .mon-grupo-sel{opacity:.75}
+/* Ranking compacto: los diez lugares caben en una pantalla sin desplazarse (4 de diciembre) */
+.jv-proy{justify-content:flex-start;gap:.5rem;padding-top:18px}
+.jv-proy .jv-p-tit{font-size:clamp(1.5rem,3.4vw,2.4rem)}
+.jv-podio{gap:.35rem;width:min(860px,94vw)}
+.jv-podio li{grid-template-columns:3.2rem 1fr auto;gap:.7rem;padding:.35rem 1rem;border-radius:12px;font-size:clamp(1rem,1.9vw,1.35rem);box-shadow:0 3px 10px rgba(0,0,0,.05)}
+.jv-podio li:first-child{font-size:clamp(1.15rem,2.2vw,1.6rem)}
+.jv-podio em small{font-size:.6em}
+.jv-med{font-size:1.25em}
+.jv-p-pie{font-size:1rem;margin:.3rem 0 0}
