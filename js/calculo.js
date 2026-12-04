@@ -57,7 +57,7 @@ export const NOMBRES_ENTREGA_PROYECTO = {
 // Meta de participaciones EN CLASE por parcial. En el Parcial 1 (ya cerrado)
 // 6 participaciones daban los 25 pts. Desde el Parcial 2 la participación se
 // reparte: 10 pts en clase (meta de 4) + 15 pts de actividades de repaso.
-export const META_PARTICIPACION = { p1: 6, p2: 4 };
+export const META_PARTICIPACION = { p1: 6, p2: 4, final: 2 };  // final: una participación por cada clase del bloque final
 
 // Actividades de repaso con valor: temas que cuentan en cada bloque, según
 // la planeación. Un tema cuenta cuando el alumno lo termina sin errores
@@ -262,24 +262,29 @@ function calcularParcialBase(parcial, datos) {
     // se promedia el resultado de tareas (sobre catalogo) con el de
     // participacion (sobre la meta), para que una tarea no entregada tambien
     // cuente como cero aqui.
-    const todasLasTareas = datos.tareas || [];
-    const todoElCatalogo = datos.catalogoTareas || [];
+    // Desde el 4 de diciembre (decisión del docente): estos 15 puntos salen SOLO de las clases del bloque final,
+    // para no volver a castigar tareas o participaciones que ya se calificaron en los parciales.
+    // Si el bloque final no tiene tareas en el catálogo, los 15 puntos son solo de participación.
+    const todoElCatalogo = (datos.catalogoTareas || []).filter(t => t.parcial === 'final');
+    const idsFinal = new Set(todoElCatalogo.map(t => t.id));
+    const todasLasTareas = (datos.tareas || []).filter(t => t.parcial === 'final' || idsFinal.has(t.id));
     const rTareas = calcularTareasSobreCatalogo(todasLasTareas, todoElCatalogo, 10);
-    const participacionTotal = (datos.participaciones || []).length;
-    const metaTotal = (META_PARTICIPACION.p1 || 0) + (META_PARTICIPACION.p2 || 0);
-    const fraccionClase = metaTotal > 0 ? Math.min(participacionTotal, metaTotal) / metaTotal : 0;
-    // Si el Final tiene temas de repaso con valor, la participación se arma
-    // igual que en el Parcial 2: 10 partes de clase y 15 de actividades.
+    const partFinal = (datos.participaciones || []).filter(p => p.parcial === 'final');
+    const participacionTotal = partFinal.length;
+    const metaTotal = META_PARTICIPACION.final || 1;
+    const fraccionClase = Math.min(participacionTotal, metaTotal) / metaTotal;
+    // Las actividades de repaso del bloque solo pueden SUBIR la participación, nunca bajarla.
     const actFinal = ACTIVIDADES_PARCIAL.final ? calcularActividades(datos.actividades, ACTIVIDADES_PARCIAL.final, 1) : null;
     const fraccionPart = actFinal
-      ? (fraccionClase * PARTICIPACION_MIXTA.clase + actFinal.pts * PARTICIPACION_MIXTA.actividades) / (PARTICIPACION_MIXTA.clase + PARTICIPACION_MIXTA.actividades)
+      ? Math.max(fraccionClase, (fraccionClase * PARTICIPACION_MIXTA.clase + actFinal.pts * PARTICIPACION_MIXTA.actividades) / (PARTICIPACION_MIXTA.clase + PARTICIPACION_MIXTA.actividades))
       : fraccionClase;
+    const hayTareas = todoElCatalogo.length > 0;
     const fraccionTareas = (rTareas.promedio === null ? 0 : rTareas.promedio) / 10;
-    const fraccion = (fraccionTareas + fraccionPart) / 2;
+    const fraccion = hayTareas ? (fraccionTareas + fraccionPart) / 2 : fraccionPart;
     const tareasParticipacion = {
       pts: fraccion * tope.tareasParticipacion,
       tope: tope.tareasParticipacion,
-      lista: [...todasLasTareas, ...(datos.participaciones || [])],
+      lista: [...todasLasTareas, ...partFinal],
       tareas: rTareas,
       participacion: { cantidad: participacionTotal, meta: metaTotal },
       actividades: actFinal,
