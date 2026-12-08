@@ -6,7 +6,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { firebaseConfig } from "./firebase-config.js";
-import { calcularParcial, calcularCuatrimestreRedondeado, NOMBRES_PARCIAL, NOMBRES_ENTREGA_PROYECTO, parcialAsistencia } from "./calculo.js";
+import { JUEGOS_FINAL, calcularParcial, calcularCuatrimestreRedondeado, NOMBRES_PARCIAL, NOMBRES_ENTREGA_PROYECTO, parcialAsistencia } from "./calculo.js";
 
 const app = initializeApp(firebaseConfig);
 const auth_db = getFirestore(app);
@@ -89,6 +89,7 @@ async function cargarAvisos() {
 
 async function cargarDatos() {
   const base = ['grupos', sesion.grupoId, 'alumnos', sesion.alumnoId];
+  const juegosP = Promise.all(JUEGOS_FINAL.map(id => getDoc(doc(db, ...base, 'atlas', 'tarea-juego-' + id)).catch(() => null)));
   const [alumnoSnap, catalogoSnap, tareasSnap, partSnap, asisSnap, unifP1, unifP2, exaP1, exaP2, exaFinal, practicoP2, proyE1, proyE2, proyEF, actSnap, archSnap] = await Promise.all([
     // Documento del alumno: ahí están las decisiones de redondeo del docente.
     getDoc(doc(db, ...base)).catch(() => null),
@@ -112,7 +113,9 @@ async function cargarDatos() {
     getDocs(collection(db, ...base, 'archivos')).catch(() => null),
   ]);
 
+  const juegos = (await juegosP).filter(x => x && x.exists()).map(x => x.data());
   datosCache = {
+    juegos,
     archivos: archSnap ? archSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ((b.t && b.t.seconds) || 0) - ((a.t && a.t.seconds) || 0)) : [],
     actividades: actSnap ? actSnap.docs.map(d => d.data()) : [],
     redondeos: alumnoSnap && alumnoSnap.exists() ? (alumnoSnap.data().redondeos || {}) : {},
@@ -209,7 +212,7 @@ function renderParciales() {
         filaRubro(NOMBRES_ENTREGA_PROYECTO.entrega1, r.proyecto.detalle.entrega1.pts, r.proyecto.detalle.entrega1.tope, r.proyecto.detalle.entrega1.calificacion !== null ? `${r.proyecto.detalle.entrega1.calificacion}/10` : 'sin capturar') +
         filaRubro(NOMBRES_ENTREGA_PROYECTO.entrega2, r.proyecto.detalle.entrega2.pts, r.proyecto.detalle.entrega2.tope, r.proyecto.detalle.entrega2.calificacion !== null ? `${r.proyecto.detalle.entrega2.calificacion}/10` : 'sin capturar') +
         filaRubro(NOMBRES_ENTREGA_PROYECTO.entregaFinal, r.proyecto.detalle.entregaFinal.pts, r.proyecto.detalle.entregaFinal.tope, r.proyecto.detalle.entregaFinal.calificacion !== null ? `${r.proyecto.detalle.entregaFinal.calificacion}/10` : 'sin capturar') +
-        filaRubro('Tareas y Participación', r.tareasParticipacion.pts, r.tareasParticipacion.tope) +
+        (r.tareasParticipacion.desglose ? filaRubro('Tareas (bloque final)', r.tareasParticipacion.desglose.tareas.pts, 10) + filaRubro(`Participación (juegos ${r.tareasParticipacion.juegos.hechos} de ${r.tareasParticipacion.juegos.total} · repaso ${r.tareasParticipacion.repaso.completados.length} de 4 temas)`, r.tareasParticipacion.desglose.participacion.pts, 5) : filaRubro('Tareas y Participación', r.tareasParticipacion.pts, r.tareasParticipacion.tope)) +
         filaRubro('Asistencia', r.asistencia.pts, r.asistencia.tope, `${r.asistencia.presentes}/${r.asistencia.total} clases`);
     } else if (esP2) {
       filasDetalle =

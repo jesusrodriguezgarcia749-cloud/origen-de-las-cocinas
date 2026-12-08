@@ -943,3 +943,21 @@ html[data-theme="dark"] .ct-cat-si { color:#8FD19E; } html[data-theme="dark"] .c
 .jv-podio em small{font-size:.6em}
 .jv-med{font-size:1.25em}
 .jv-p-pie{font-size:1rem;margin:.3rem 0 0}
+
+/* Bloque de cada clase y tarea: Parcial 1 (verde), Parcial 2 (azul), Examen Final (dorado) */
+.td-parcial { display: inline-block; font-size: .78em; font-weight: 700; padding: 2px 8px; border-radius: 999px; vertical-align: middle; white-space: nowrap; }
+.td-parcial.p1 { background: #e4f3e6; color: #24603a; }
+.td-parcial.p2 { background: #e7f1fb; color: #1f4f82; }
+.td-parcial.final { background: #f9eeda; color: #7a4b00; }
+[data-theme="dark"] .td-parcial.p1 { background: #1d3d27; color: #cdeed6; }
+[data-theme="dark"] .td-parcial.p2 { background: #1f3550; color: #cfe3fa; }
+[data-theme="dark"] .td-parcial.final { background: #4a3510; color: #f6dfb3; }
+.td-bloque { border: 2px solid #c9d6e6; border-radius: 14px; padding: 6px 14px 12px; margin: 14px 0; }
+.td-bloque.final { border-color: #e0b665; background: rgba(249, 238, 218, .35); }
+.td-bloque.p2 { border-color: #9fbbe0; background: rgba(231, 241, 251, .35); }
+.td-bloque.p1 { border-color: #9fd0aa; background: rgba(228, 243, 230, .35); }
+.td-bloque > summary { cursor: pointer; padding: 8px 0; list-style-position: inside; }
+.td-bloque-tit { font-size: 1.2em; font-weight: 800; }
+[data-theme="dark"] .td-bloque.final { background: rgba(74, 53, 16, .35); }
+[data-theme="dark"] .td-bloque.p2 { background: rgba(31, 53, 80, .35); }
+[data-theme="dark"] .td-bloque.p1 { background: rgba(29, 61, 39, .35); }

@@ -10,7 +10,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { firebaseConfig } from "./firebase-config.js";
-import { ACTIVIDADES_PARCIAL, calcularParcial, calcularCuatrimestre, calcularCuatrimestreRedondeado, zonaDeDecision, textoCalificacion, NOMBRES_PARCIAL, NOMBRES_REDONDEO, TOPES } from "./calculo.js";
+import { JUEGOS_FINAL, ACTIVIDADES_PARCIAL, calcularParcial, calcularCuatrimestre, calcularCuatrimestreRedondeado, zonaDeDecision, textoCalificacion, NOMBRES_PARCIAL, NOMBRES_REDONDEO, TOPES } from "./calculo.js";
 import { reporteGrupo, reporteAlumno, reporteExamenAlumno, reporteExamenGrupo } from "./reporte.js";
 import { resumenGeneral } from "./resumen-tareas.js?v=2026111801";
 import { resumenSemana } from "./resumen-semana.js?v=2026112001";
@@ -31,6 +31,11 @@ const db = getFirestore(app);
 
 // Al abrir el panel, todas las listas de «Parcial» empiezan en el parcial en curso según la fecha
 // (calendario del curso: examen del Parcial 1 el 15 de octubre y del Parcial 2 el 27 de noviembre).
+// Bloque al que cuenta cada clase según su fecha, con su color: Parcial 1 (verde), Parcial 2 (azul) y Examen Final (dorado).
+const bloqueDe = f => !f ? 'p2' : f <= '2026-10-15' ? 'p1' : f <= '2026-11-27' ? 'p2' : 'final';
+const NOM_BLOQUE = { p1: ['P1', 'Cuenta para el Parcial 1'], p2: ['P2', 'Cuenta para el Parcial 2'], final: ['Final', 'Cuenta para el Examen Final'] };
+const marcaParcial = (fecha, corta) => { const b = bloqueDe(fecha); return `<span class="td-parcial ${b}" title="${NOM_BLOQUE[b][1]}">${NOM_BLOQUE[b][corta ? 0 : 1]}</span>`; };
+const BLOQUES_TD = [['final', 'Examen Final', 'Clases del 3 de diciembre en adelante. Sus tareas cuentan para la calificación final.'], ['p2', 'Parcial 2', 'Clases del 16 de octubre al 27 de noviembre. Ya cuentan para el Parcial 2.'], ['p1', 'Parcial 1', 'Clases hasta el 15 de octubre. Ya cuentan para el Parcial 1.']];
 const parcialDeHoy = (hoy = new Date()) => { const d = hoy.toISOString().slice(0, 10); return d <= '2026-10-15' ? 'p1' : d <= '2026-11-27' ? 'p2' : 'final'; };
 document.querySelectorAll('select').forEach(sel => { if ([...sel.options].some(o => o.value === 'p1')) { const p = parcialDeHoy(); if ([...sel.options].some(o => o.value === p)) sel.value = p; } });
 
@@ -1385,16 +1390,16 @@ async function cargarTareasDig() {
   // La clase de hoy (o la próxima) resalta, con un botón para ir directo a ella
   const d0 = new Date(), HOY = `${d0.getFullYear()}-${String(d0.getMonth() + 1).padStart(2, '0')}-${String(d0.getDate()).padStart(2, '0')}`;
   const deHoy = TEMAS_TAREAS.find(t => t.fecha === HOY), prox = deHoy ? null : TEMAS_TAREAS.find(t => t.fecha > HOY), dest = deHoy || prox;
-  cont.innerHTML = (dest ? `<button type="button" class="btn btn-small td-ir-hoy" id="td-ir-hoy">${deHoy ? '★ Ir a la clase de hoy' : '→ Ir a la próxima clase'} · ${escaparHTML(dest.fechaTexto)}</button>` : '') + TEMAS_TAREAS.map(t => `<div class="td-tema${t === dest ? ' td-destacada' : ''}"${t === dest ? ' id="td-hoy"' : ''}><p class="td-tit">${t === dest ? `<span class="td-marca-hoy">${deHoy ? '★ Hoy' : 'Próxima clase'}</span> ` : ''}<b>${escaparHTML(t.tema)} · ${escaparHTML(t.titulo)}</b> <small>${escaparHTML(t.fechaTexto)}</small></p>${t.acts.filter(califica).map(a => {
+  cont.innerHTML = (dest ? `<button type="button" class="btn btn-small td-ir-hoy" id="td-ir-hoy">${deHoy ? '★ Ir a la clase de hoy' : '→ Ir a la próxima clase'} · ${escaparHTML(dest.fechaTexto)}</button>` : '') + BLOQUES_TD.map(([pk, nom, nota]) => `<details class="td-bloque ${pk}"${pk === 'final' ? ' open' : ''}><summary><span class="td-bloque-tit">${nom}</span> <small>${TEMAS_TAREAS.filter(t => bloqueDe(t.fecha) === pk).length} clases</small></summary><p class="field-hint">${nota}</p>${TEMAS_TAREAS.filter(t => bloqueDe(t.fecha) === pk).map(t => `<div class="td-tema${t === dest ? ' td-destacada' : ''}"${t === dest ? ' id="td-hoy"' : ''}><p class="td-tit">${t === dest ? `<span class="td-marca-hoy">${deHoy ? '★ Hoy' : 'Próxima clase'}</span> ` : ''}<b>${escaparHTML(t.tema)} · ${escaparHTML(t.titulo)}</b> <small>${escaparHTML(t.fechaTexto)}</small> ${marcaParcial(t.fecha)}</p>${t.acts.some(califica) ? '' : '<p class="field-hint">Solo juegos en vivo: cuentan para la participación del Final.</p>'}${t.acts.filter(califica).map(a => {
     const cat = enCat.has(catalogoId(a.id)), auto = esAuto(TAREAS_DIG[a.id]) && !(est[a.id] && 'cierre' in est[a.id]), cierre = cierreDe(est[a.id], TAREAS_DIG[a.id]), pro = Object.entries((est[a.id] && est[a.id].extra) || {}).filter(([, v]) => v && Date.parse(v) > Date.now()).length, vencida = !!cierre && Date.now() > Date.parse(cierre), ab = !(est[a.id] && est[a.id].abierta === false) && !vencida;
-    return `<div class="td-fila"><span class="td-nom">${a.icono} ${escaparHTML(a.nombre)}${cat ? ` <span data-marca="${catalogoId(a.id)}">${marcaCalificada(cuenta[catalogoId(a.id)] || 0, alumnosCache.length)}</span>` : ''}</span>
+    return `<div class="td-fila"><span class="td-nom">${a.icono} ${escaparHTML(a.nombre)} ${marcaParcial(t.fecha, true)}${cat ? ` <span data-marca="${catalogoId(a.id)}">${marcaCalificada(cuenta[catalogoId(a.id)] || 0, alumnosCache.length)}</span>` : ''}</span>
       <label class="td-cierre" title="${auto ? 'Automático: cierra a las 23:59 del día de la clase. Cámbiala si quieres otra fecha; vacía, la cierras tú.' : 'Fecha y hora límite: la tarea se cierra sola. Déjala vacía para cerrarla tú.'}"><span>⏰ Cierra${auto ? ' <small class="td-auto">auto</small>' : ''}</span><input type="datetime-local" data-cierre="${a.id}" value="${escaparHTML(cierre)}"></label>
       <button type="button" class="btn btn-small td-cat ${cat ? 'si' : ''}" data-cat="${a.id}" title="${cat ? 'Toca para quitarla del catálogo' : 'Toca para que cuente en la calificación'}">${cat ? '✓ En el catálogo' : '+ Agregar al catálogo'}</button>
       <button type="button" class="btn btn-small td-ab ${ab ? 'si' : 'no'}" data-ab="${a.id}">${ab ? '🔓 Abierta' : vencida ? '🔒 Cerrada (venció)' : '🔒 Cerrada'}</button>
       ${enEquipo(a) ? `<button type="button" class="btn btn-small td-eq" data-eqt="${a.id}" aria-expanded="false">👥 Equipos</button>` : ''}
       <button type="button" class="btn btn-small td-pro${pro ? ' si' : ''}" data-pro="${a.id}" aria-expanded="false" title="Abrir esta tarea solo a un alumno (falta justificada u otra razón)">👤 Prórroga${pro ? ` (${pro})` : ''}</button>
       <button type="button" class="btn btn-small btn-primary ${cat ? claseBotonCal(cuenta[catalogoId(a.id)] || 0, alumnosCache.length) : ''}" data-cal="${a.id}" ${cat ? `data-btncal="${catalogoId(a.id)}"` : ''}>${cat ? textoBotonCal(cuenta[catalogoId(a.id)] || 0, alumnosCache.length) : 'Calificar'}</button></div>`;
-  }).join('')}</div>`).join('');
+  }).join('')}</div>`).join('')}</details>`).join('');
   const irHoy = document.getElementById('td-ir-hoy'); if (irHoy) irHoy.addEventListener('click', () => document.getElementById('td-hoy').scrollIntoView({ behavior: 'smooth', block: 'start' }));
   cont.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', async () => {
     const a = TAREAS_DIG[b.dataset.cat];
@@ -2446,6 +2451,7 @@ async function ajustarCalificacionExamen(alumnoId, parcial) {
 // ---------- HISTORIAL ----------
 async function datosDeAlumno(alumnoId) {
   const base = ['grupos', grupoActivo, 'alumnos', alumnoId];
+  const juegosP = Promise.all(JUEGOS_FINAL.map(id => getDoc(doc(db, ...base, 'atlas', 'tarea-juego-' + id)).catch(() => null)));
   const [alumnoSnap, catalogoSnap, tarSnap, partSnap, asisSnap, unifP1, unifP2, exaP1, exaP2, exaFinal, practicoP2, proyE1, proyE2, proyEF, actSnap] = await Promise.all([
     // Documento del alumno: ahí se guardan las decisiones de redondeo.
     getDoc(doc(db, ...base)).catch(() => null),
@@ -2467,7 +2473,9 @@ async function datosDeAlumno(alumnoId) {
     getDoc(doc(db, ...base, 'proyecto', 'entregaFinal')).catch(() => null),
     getDocs(collection(db, ...base, 'actividades')).catch(() => null),
   ]);
+  const juegos = (await juegosP).filter(x => x && x.exists()).map(x => x.data());
   return {
+    juegos,
     actividades: actSnap ? actSnap.docs.map(d => d.data()) : [],
     redondeos: alumnoSnap && alumnoSnap.exists() ? (alumnoSnap.data().redondeos || {}) : {},
     catalogoTareas: catalogoSnap ? catalogoSnap.docs.map(d => ({ id: d.id, ...d.data() })) : [],
@@ -2681,7 +2689,7 @@ async function mostrarResumenAlumno(alumno) {
           filaRubro('Proyecto — Entrega 1', r.proyecto.detalle.entrega1.pts, r.proyecto.detalle.entrega1.tope) +
           filaRubro('Proyecto — Entrega 2', r.proyecto.detalle.entrega2.pts, r.proyecto.detalle.entrega2.tope) +
           filaRubro('Proyecto — Entrega final', r.proyecto.detalle.entregaFinal.pts, r.proyecto.detalle.entregaFinal.tope) +
-          filaRubro('Tareas y Participación', r.tareasParticipacion.pts, r.tareasParticipacion.tope) +
+          (r.tareasParticipacion.desglose ? filaRubro('Tareas (bloque final)', r.tareasParticipacion.desglose.tareas.pts, 10) + filaRubro(`Participación (juegos ${r.tareasParticipacion.juegos.hechos} de ${r.tareasParticipacion.juegos.total} · repaso ${r.tareasParticipacion.repaso.completados.length} de 4 temas)`, r.tareasParticipacion.desglose.participacion.pts, 5) : filaRubro('Tareas y Participación', r.tareasParticipacion.pts, r.tareasParticipacion.tope)) +
           filaRubro('Asistencia', r.asistencia.pts, r.asistencia.tope) +
           `<details class="prog-detalle-bloque" style="margin-top:8px;"><summary>Ver fechas — Tareas y Participación</summary>${listaDetalleHTML([...r.tareasParticipacion.lista], 'Sin capturas.', true)}</details>`;
       } else if (esP2) {

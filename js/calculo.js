@@ -63,6 +63,10 @@ export const META_PARTICIPACION = { p1: 6, p2: 4, final: 2 };  // final: una par
 // la planeación. Un tema cuenta cuando el alumno lo termina sin errores
 // (documento alumnos/{id}/actividades/tema-N con completado: true).
 export const ACTIVIDADES_PARCIAL = { p2: [3, 4] };
+// Participación del Final (decisión del docente, 8 de diciembre): 5 puntos, mitad por los juegos en vivo de las
+// clases del bloque final (terminados) y mitad por las actividades de repaso de los temas 1 a 4.
+export const JUEGOS_FINAL = ['brigada', 'antes-despues', 'quien-lo-hizo', 'que-epoca', 'que-religion', 'que-corriente'];
+export const REPASO_FINAL = [1, 2, 3, 4];
 export const PARTICIPACION_MIXTA = { clase: 10, actividades: 15 };
 
 export const PESO_CUATRIMESTRE = { p1: 0.25, p2: 0.25, final: 0.50 };
@@ -282,16 +286,27 @@ function calcularParcialBase(parcial, datos) {
     const fraccionPart = actFinal
       ? Math.max(fraccionClase, (fraccionClase * PARTICIPACION_MIXTA.clase + actFinal.pts * PARTICIPACION_MIXTA.actividades) / (PARTICIPACION_MIXTA.clase + PARTICIPACION_MIXTA.actividades))
       : fraccionClase;
+    // Desde el 8 de diciembre (decisión del docente, igual que Epistemología): Tareas 10 pts, solo las tareas del
+    // catálogo del Final, y Participación 5 pts: 2.5 por los juegos del bloque final que terminó y 2.5 por las
+    // actividades de repaso de los temas 1 a 4.
+    const hechos = new Set((datos.juegos || []).filter(j => j && j.estado === 'termino').map(j => j.juego));
+    const juegosOk = JUEGOS_FINAL.filter(id => hechos.has(id));
+    const repaso = calcularActividades(datos.actividades, REPASO_FINAL, 1);
+    const fraccionNueva = (juegosOk.length / JUEGOS_FINAL.length + repaso.pts) / 2;
     const hayTareas = todoElCatalogo.length > 0;
     const fraccionTareas = (rTareas.promedio === null ? 0 : rTareas.promedio) / 10;
-    const fraccion = hayTareas ? (fraccionTareas + fraccionPart) / 2 : fraccionPart;
+    const ptsTareas = (hayTareas ? fraccionTareas : fraccionNueva) * 10;
+    const ptsPart = fraccionNueva * 5;
+    void fraccionPart;
     const tareasParticipacion = {
-      pts: fraccion * tope.tareasParticipacion,
+      pts: ptsTareas + ptsPart,
       tope: tope.tareasParticipacion,
       lista: [...todasLasTareas, ...partFinal],
       tareas: rTareas,
       participacion: { cantidad: participacionTotal, meta: metaTotal },
       actividades: actFinal,
+      juegos: { hechos: juegosOk.length, total: JUEGOS_FINAL.length }, repaso,
+      desglose: { tareas: { pts: ptsTareas, tope: 10 }, participacion: { pts: ptsPart, tope: 5 } },
     };
     const examen = calcularExamen((datos.examenes || {}).final, tope.examen);
     const asistencia = calcularAsistencia(asistenciaDelParcial, tope.asistencia);
