@@ -18,7 +18,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { vistaRubricaPractico } from "./practico-rubrica.js?v=2026112501";
-import { calcularParcial, calcularCuatrimestre, PESO_CUATRIMESTRE, calcularCuatrimestreRedondeado, META_PARTICIPACION, ACTIVIDADES_PARCIAL, PARTICIPACION_MIXTA } from "./calculo.js";
+import { calcularParcial, calcularCuatrimestre, PESO_CUATRIMESTRE, calcularCuatrimestreRedondeado, META_PARTICIPACION, ACTIVIDADES_PARCIAL, PARTICIPACION_MIXTA, parcialAsistencia } from "./calculo.js";
 
 const ESTADOS = ['presente', 'retardo', 'justificado', 'falta'];
 const ETIQUETA_ESTADO = { presente: 'Presente', retardo: 'Retardo', justificado: 'Justificado', falta: 'Falta' };
@@ -288,7 +288,7 @@ async function vistaAsistencia(ctx) {
       const snap = await getDocs(collection(db, 'grupos', grupoActivo, 'alumnos', a.id, 'asistencias'));
       snap.docs.forEach(d => {
         const r = d.data();
-        if (r.parcial !== parcial) return;
+        if (parcialAsistencia({ ...r, fecha: r.fecha || d.id }) !== parcial) return;
         fechas.add(d.id);
         valores[a.id][d.id] = r.estado || 'presente';
       });

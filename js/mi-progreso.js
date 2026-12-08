@@ -6,7 +6,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { firebaseConfig } from "./firebase-config.js";
-import { calcularParcial, calcularCuatrimestreRedondeado, NOMBRES_PARCIAL, NOMBRES_ENTREGA_PROYECTO } from "./calculo.js";
+import { calcularParcial, calcularCuatrimestreRedondeado, NOMBRES_PARCIAL, NOMBRES_ENTREGA_PROYECTO, parcialAsistencia } from "./calculo.js";
 
 const app = initializeApp(firebaseConfig);
 const auth_db = getFirestore(app);
@@ -182,7 +182,7 @@ function renderListaActividades(lista, vacio, conCalificacion = true) {
 // Asistencias del parcial, clase por clase, con su estado (presente, retardo, justificado o falta).
 const ESTADO_ASIS = { presente: ['✅', 'Presente'], retardo: ['🕒', 'Retardo'], justificado: ['📝', 'Falta justificada'], falta: ['❌', 'Falta'] };
 function renderListaAsistencia(parcial) {
-  const L = (datosCache.asistencias || []).filter(a => a.parcial === parcial && a.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const L = (datosCache.asistencias || []).filter(a => parcialAsistencia(a) === parcial && a.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha));
   if (!L.length) return '<p class="empty-inline">Sin asistencias capturadas.</p>';
   const cuenta = {}; L.forEach(a => { const e = ESTADO_ASIS[a.estado] ? a.estado : 'presente'; cuenta[e] = (cuenta[e] || 0) + 1; });
   const PL = { presente: ['presente', 'presentes'], retardo: ['retardo', 'retardos'], justificado: ['falta justificada', 'faltas justificadas'], falta: ['falta', 'faltas'] };

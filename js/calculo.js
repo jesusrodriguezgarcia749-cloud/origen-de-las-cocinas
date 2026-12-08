@@ -81,6 +81,10 @@ function promedioCalificaciones(lista) {
   return suma / lista.length;
 }
 
+// La lista cuenta para el bloque que le toca por su FECHA: las clases después del 27 de noviembre son del Final,
+// aunque al tomar la lista el selector se haya quedado en otro parcial. Así la asistencia del Final es
+// proporcional a sus clases (con tres clases: tres son 5 puntos, dos 3.33, una 1.67 y ninguna 0).
+export const parcialAsistencia = a => (a?.fecha && a.fecha > '2026-11-27') ? 'final' : (a?.parcial === 'final' ? 'p2' : a?.parcial);
 function calcularAsistencia(registros, tope) {
   if (!registros || registros.length === 0) return { pts: 0, tope, presentes: 0, total: 0 };
   const total = registros.length;
@@ -253,7 +257,7 @@ function calcularParcialBase(parcial, datos) {
   datos = quitarExentos(datos || {});
   const tareasDelParcial = (datos.tareas || []).filter(t => t.parcial === parcial);
   const participacionDelParcial = (datos.participaciones || []).filter(p => p.parcial === parcial);
-  const asistenciaDelParcial = (datos.asistencias || []).filter(a => a.parcial === parcial);
+  const asistenciaDelParcial = (datos.asistencias || []).filter(a => parcialAsistencia(a) === parcial);
   const catalogoDelParcial = (datos.catalogoTareas || []).filter(t => t.parcial === parcial);
 
   if (parcial === 'final') {
