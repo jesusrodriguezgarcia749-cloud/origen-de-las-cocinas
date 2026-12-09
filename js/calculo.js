@@ -289,7 +289,10 @@ function calcularParcialBase(parcial, datos) {
     // Desde el 8 de diciembre (decisión del docente, igual que Epistemología): Tareas 10 pts, solo las tareas del
     // catálogo del Final, y Participación 5 pts: 2.5 por los juegos del bloque final que terminó y 2.5 por las
     // actividades de repaso de los temas 1 a 4.
-    const hechos = new Set((datos.juegos || []).filter(j => j && j.estado === 'termino').map(j => j.juego));
+    // Un juego cuenta si el alumno terminó al menos una ronda. El «estado» se sobrescribe cuando vuelve al menú o juega
+    // otra vez, por eso se revisan también «rondas» y las mejores marcas (mejor_…), que se quedan guardadas.
+    const termino = j => j && (j.estado === 'termino' || (j.rondas || 0) > 0 || Object.keys(j).some(k => k.startsWith('mejor_')));
+    const hechos = new Set((datos.juegos || []).filter(termino).map(j => j.juego));
     const juegosOk = JUEGOS_FINAL.filter(id => hechos.has(id));
     const repaso = calcularActividades(datos.actividades, REPASO_FINAL, 1);
     const fraccionNueva = (juegosOk.length / JUEGOS_FINAL.length + repaso.pts) / 2;
