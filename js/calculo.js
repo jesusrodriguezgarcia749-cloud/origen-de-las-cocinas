@@ -66,7 +66,8 @@ export const ACTIVIDADES_PARCIAL = { p2: [3, 4] };
 // Participación del Final (decisión del docente, 8 de diciembre): 5 puntos, mitad por los juegos en vivo de las
 // clases del bloque final (terminados) y mitad por las actividades de repaso de los temas 1 a 4.
 export const JUEGOS_FINAL = ['brigada', 'antes-despues', 'quien-lo-hizo', 'que-epoca', 'que-religion', 'que-corriente'];
-export const REPASO_FINAL = [1, 2, 3, 4];
+// 9 de diciembre (decisión del docente): solo los temas que se les pidieron (3 y 4); el 1 y el 2 fueron repaso libre.
+export const REPASO_FINAL = [3, 4];
 export const PARTICIPACION_MIXTA = { clase: 10, actividades: 15 };
 
 export const PESO_CUATRIMESTRE = { p1: 0.25, p2: 0.25, final: 0.50 };

@@ -2689,7 +2689,7 @@ async function mostrarResumenAlumno(alumno) {
           filaRubro('Proyecto — Entrega 1', r.proyecto.detalle.entrega1.pts, r.proyecto.detalle.entrega1.tope) +
           filaRubro('Proyecto — Entrega 2', r.proyecto.detalle.entrega2.pts, r.proyecto.detalle.entrega2.tope) +
           filaRubro('Proyecto — Entrega final', r.proyecto.detalle.entregaFinal.pts, r.proyecto.detalle.entregaFinal.tope) +
-          (r.tareasParticipacion.desglose ? filaRubro('Tareas (bloque final)', r.tareasParticipacion.desglose.tareas.pts, 10) + filaRubro(`Participación (juegos ${r.tareasParticipacion.juegos.hechos} de ${r.tareasParticipacion.juegos.total} · repaso ${r.tareasParticipacion.repaso.completados.length} de 4 temas)`, r.tareasParticipacion.desglose.participacion.pts, 5) : filaRubro('Tareas y Participación', r.tareasParticipacion.pts, r.tareasParticipacion.tope)) +
+          (r.tareasParticipacion.desglose ? filaRubro('Tareas (bloque final)', r.tareasParticipacion.desglose.tareas.pts, 10) + filaRubro(`Participación (juegos ${r.tareasParticipacion.juegos.hechos} de ${r.tareasParticipacion.juegos.total} · repaso ${r.tareasParticipacion.repaso.completados.length} de ${r.tareasParticipacion.repaso.temas.length} temas)`, r.tareasParticipacion.desglose.participacion.pts, 5) : filaRubro('Tareas y Participación', r.tareasParticipacion.pts, r.tareasParticipacion.tope)) +
           filaRubro('Asistencia', r.asistencia.pts, r.asistencia.tope) +
           `<details class="prog-detalle-bloque" style="margin-top:8px;"><summary>Ver fechas — Tareas y Participación</summary>${listaDetalleHTML([...r.tareasParticipacion.lista], 'Sin capturas.', true)}</details>`;
       } else if (esP2) {
