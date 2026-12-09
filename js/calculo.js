@@ -293,7 +293,9 @@ function calcularParcialBase(parcial, datos) {
     // otra vez, por eso se revisan también «rondas» y las mejores marcas (mejor_…), que se quedan guardadas.
     const termino = j => j && (j.estado === 'termino' || (j.rondas || 0) > 0 || Object.keys(j).some(k => k.startsWith('mejor_')));
     const hechos = new Set((datos.juegos || []).filter(termino).map(j => j.juego));
-    const juegosOk = JUEGOS_FINAL.filter(id => hechos.has(id));
+    // 9 de diciembre (decisión del docente): los juegos del bloque final se dan completos a todos.
+    const JUEGOS_COMPLETOS = true;
+    const juegosOk = JUEGOS_COMPLETOS ? [...JUEGOS_FINAL] : JUEGOS_FINAL.filter(id => hechos.has(id));
     const repaso = calcularActividades(datos.actividades, REPASO_FINAL, 1);
     const fraccionNueva = (juegosOk.length / JUEGOS_FINAL.length + repaso.pts) / 2;
     const hayTareas = todoElCatalogo.length > 0;
