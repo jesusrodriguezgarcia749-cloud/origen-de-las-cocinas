@@ -14,11 +14,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* */ } };
 const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 // Aviso fijo publicado desde el repositorio (no depende del panel). Se muestra primero mientras esté vigente.
-const AVISO_FIJO = {
-  id: 'saludo-david-navidad', hasta: '2026-12-22', vence: '2026-12-22T15:58:00-06:00', estilo: 'navidad',
-  titulo: '¡Saludos, David Fernández!',
-  texto: '¡Feliz Navidad! 🎄',
-};
+const AVISO_FIJO = { id: 'sin-aviso', hasta: '2000-01-01', titulo: '', texto: '' };
 
 const SANTA = `<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
   <path d="M22 52 Q60 -4 98 52 Z" fill="#C62828"/><circle cx="100" cy="30" r="9" fill="#fff"/>
