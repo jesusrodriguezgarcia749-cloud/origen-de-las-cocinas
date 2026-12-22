@@ -15,17 +15,21 @@ const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.
 
 // Aviso fijo publicado desde el repositorio (no depende del panel). Se muestra primero mientras esté vigente.
 const AVISO_FIJO = {
-  id: 'reapertura-tareas-p2b', hasta: '2026-11-27', vence: '2026-11-27T12:45:00-06:00',
-  titulo: 'Dos horas más: tareas abiertas hasta hoy viernes 27 a las 12:45 p. m.',
-  texto: 'Abrí otra vez **todas las tareas del Parcial 2** para que termines y entregues las que te faltan. Tienes hasta **hoy viernes 27 de noviembre a las 12:45 de la tarde**; después se cierran y ya no se guardan cambios.\n' +
-    '**Te recomiendo terminar todo:** las tareas que no entregues cuentan como cero, y lo mismo las actividades de repaso.\n' +
-    '**Cuánto vale cada cosa en el Parcial 2 (100 puntos):**\n' +
-    '• **Tareas: 25 puntos.** Son 15 tareas (los cinco atlas: África, América, Asia, Europa y Oceanía; mexica vs. maya, desarma el platillo, las siete influencias, especias de Asia, el recado campechano, platillo de fusión, más que comida, Versalles vs. Topkapi, banquete de Estado y el menú à la carte). Se promedian todas: cada una vale cerca de 1.7 puntos.\n' +
-    '• **Participación: 25 puntos.** 10 por participar en clase y 15 por las actividades de repaso: el Tema 3 vale 7.5 y el Tema 4 vale 7.5, y cuentan cuando terminas el tema sin errores.\n' +
-    '• **Examen escrito: 20 puntos** (viernes 27) · **Examen práctico: 20 puntos** · **Asistencia: 5** · **Uniforme: 5**.\n' +
-    '**Tareas en equipo:** si tu equipo no entregó una tarea, ahora la haces **individual**: al abrirla te aparece tu propia versión (en el atlas, toca «Hacerlo individual»). Si tu equipo sí la entregó, ya no tienes que hacer nada.\n' +
-    'Entra a **Tareas** y a **Actividades**, revisa cuáles te faltan y entrégalas.',
+  id: 'saludo-david-navidad', hasta: '2026-12-22', vence: '2026-12-22T15:58:00-06:00', estilo: 'navidad',
+  titulo: '¡Saludos, David Fernández!',
+  texto: '¡Feliz Navidad! 🎄',
 };
+
+const SANTA = `<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+  <path d="M22 52 Q60 -4 98 52 Z" fill="#C62828"/><circle cx="100" cy="30" r="9" fill="#fff"/>
+  <path d="M60 10 Q88 8 100 30" stroke="#C62828" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <rect x="18" y="48" width="84" height="14" rx="7" fill="#fff"/>
+  <circle cx="60" cy="74" r="24" fill="#F6C9A8"/>
+  <circle cx="51" cy="70" r="3" fill="#3b2a20"/><circle cx="69" cy="70" r="3" fill="#3b2a20"/>
+  <circle cx="60" cy="78" r="4.5" fill="#E57373"/>
+  <path d="M34 78 Q36 112 60 114 Q84 112 86 78 Q74 92 60 90 Q46 92 34 78 Z" fill="#fff"/>
+  <path d="M50 92 Q60 98 70 92" stroke="#C62828" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>`;
 
 async function iniciar() {
   if (/admin\.html$/.test(location.pathname)) return;
@@ -40,7 +44,8 @@ async function iniciar() {
   const a = avisos[0];
   const el = document.createElement('div');
   el.className = 'aviso-dest'; el.setAttribute('role', 'status');
-  el.innerHTML = `<div class="aviso-dest-in"><span class="aviso-dest-ico" aria-hidden="true">📣</span><div class="aviso-dest-txt"><b>${esc(a.titulo || 'Aviso')}</b><div>${esc(a.texto || '').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}</div></div><button type="button" class="aviso-dest-ok">Enterado ✓</button></div>`;
+  const nav = a.estilo === 'navidad';
+  el.innerHTML = `<div class="aviso-dest-in"${nav ? ' style="background:linear-gradient(135deg,#7a5a12,#d4a62a 45%,#f5d77a 60%,#b8860b);color:#2b1d00;border:3px solid #f5d77a;border-radius:16px;align-items:center;font-size:1.4rem"' : ''}><span class="aviso-dest-ico" aria-hidden="true">${nav ? SANTA : '📣'}</span><div class="aviso-dest-txt"><b>${esc(a.titulo || 'Aviso')}</b><div>${esc(a.texto || '').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}</div></div><button type="button" class="aviso-dest-ok">Enterado ✓</button></div>`;
   const h = document.querySelector('.site-header');
   if (h && h.parentNode) h.parentNode.insertBefore(el, h.nextSibling); else document.body.prepend(el);
   el.querySelector('.aviso-dest-ok').addEventListener('click', async () => {
