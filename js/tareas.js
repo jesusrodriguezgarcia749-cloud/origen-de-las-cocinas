@@ -1,3 +1,4 @@
+import { anotar } from "./bitacora-dia.js?v=2026123001";
 // tareas.js — «Tareas»: juegos didácticos del Parcial 2. Cada actividad calificable cuenta como
 // una tarea del catálogo (tareas_catalogo/dig-{id}); el docente la abre o la cierra, la califica y
 // el alumno la entrega aquí.
@@ -41,7 +42,7 @@ const fechaHora = ts => { const d = ts && ts.toDate ? ts.toDate() : typeof ts ==
 let sesion = null; try { sesion = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch { sesion = null; }
 // Juegos de práctica en vivo: el maestro ve en su Monitor quién entró, en qué pregunta va y cómo terminó.
 // No cuenta para calificación. Se guarda en grupos/{g}/alumnos/{a}/atlas/tarea-juego-{id}.
-let JUEGO = null;
+let JUEGO = null, JUEGO_NOMBRE = '';
 function reportarJuego(d) {
   if (!sesion || !JUEGO) return;
   setDoc(doc(db, 'grupos', sesion.grupoId, 'alumnos', sesion.alumnoId, 'atlas', 'tarea-juego-' + JUEGO),
@@ -275,7 +276,7 @@ function ruta() {
     formAcceso($('#cl-cuerpo'), () => ruta(), '🎮 Entra con tu nombre y PIN para jugar: así tu maestro ve tu avance y sales en el ranking');
     window.scrollTo({ top: 0 }); return;
   }
-  JUEGO = a.tipo === 'practica' ? a.id : null; if (JUEGO) reportarJuego({ estado: 'menu', entroMs: Date.now() });
+  JUEGO = a.tipo === 'practica' ? a.id : null; JUEGO_NOMBRE = a.nombre || a.titulo || ''; if (JUEGO) reportarJuego({ estado: 'menu', entroMs: Date.now() });
   (a.tipo === 'practica' ? { aporto: actAporto, campeche: actCampeche, 'que-influencia': actQueInfluencia, 'platillos-america': actPlatillosAmerica, 'que-asia': actQueAsia, 'que-europa': actQueEuropa, 'vuelta-mundo': actVueltaMundo, 'arma-hangi': c => actArmaHangi(c, sesion && sesion.nombre), 'que-funcion': actQueFuncion, 'que-corte': actQueCorte, brigada: actBrigada, 'antes-despues': actAntesDespues, 'quien-lo-hizo': actQuienLoHizo, 'que-epoca': actQueEpoca, 'que-religion': actQueReligion, 'que-corriente': actQueCorriente }[a.id] : { cuadro: c => actCuadro(c, a), desarma: actDesarma, influencias: actInfluencias, especias: actEspecias, recado: actRecado, fusion: actFusion, ficha: c => actFicha(c, a) }[a.tipo])($('#cl-cuerpo'));
   window.scrollTo({ top: 0 });
 }
@@ -483,6 +484,7 @@ function actAporto(cont) {
     const x = items[i], ok = r === x.r;
     $$('.ap-bot', cont).forEach(b => { b.disabled = true; if (b.dataset.r === x.r) b.classList.add('ok'); else if (b.dataset.r === r) b.classList.add('mal'); });
     if (ok) { bien++; racha++; mejorRacha = Math.max(mejorRacha, racha); if (reto) pts += 100 + Math.round(10 * q); } else { racha = 0; fallos.push(x); const lbl = z => z === 'a' ? 'Ya estaba en México antes de 1521' : 'Llegó a México desde 1521'; registrarFallo(x, null, { r: lbl(x.r), e: r === null ? 'Se le acabó el tiempo' : lbl(r) }); }
+    anotar(db, sesion, { id: 'juego-' + JUEGO, nombre: 'Juego · ' + (JUEGO_NOMBRE || JUEGO) }, { t: textoItem(x), r: x.r, e: r, x: x.x }, ok);
     reportarJuego({ estado: 'jugando', i: i + 1, bien, malos: i + 1 - bien, pts });
     const tit = r === null ? `⏱ Se acabó el tiempo: ${esc(x.n)} ${x.r === 'a' ? 'ya estaba en México' : 'llegó desde 1521'}.` : ok ? '¡Correcto!' : `No: ${esc(x.n)} ${x.r === 'a' ? 'ya estaba en México antes de 1521' : 'llegó a México desde 1521'}.`;
     // experto: si llegó y acertó, ¿de qué continente es originario?
@@ -742,6 +744,7 @@ function juegoPreguntas(cont, C) {
     const x = items[i], ok = v !== null && P.correctas.includes(v);
     $$('.jp-op', cont).forEach(b => { b.disabled = true; if (P.correctas.includes(b.dataset.v)) b.classList.add('ok'); else if (b.dataset.v === v) b.classList.add('mal'); });
     if (ok) { bien++; racha++; mejorRacha = Math.max(mejorRacha, racha); if (reto) pts += 100 + Math.round(10 * q); } else { malos++; racha = 0; fallos.push(x); registrarFallo(x, P && P.carta, { r: (P && P.correctas || []).map(c => sinHTML(textoOpcion(P, c))).join(' / '), e: v === null ? 'Se le acabó el tiempo' : textoOpcion(P, v) }); }
+    anotar(db, sesion, { id: 'juego-' + JUEGO, nombre: 'Juego · ' + (JUEGO_NOMBRE || JUEGO) }, { t: textoItem(x, P && P.carta), r: (P && P.correctas || []).map(c => sinHTML(textoOpcion(P, c))).join(' / '), e: v === null ? 'Se le acabó el tiempo' : textoOpcion(P, v), x: x && x.x }, ok);
     reportarJuego({ estado: 'jugando', i: i + 1, bien, malos, pts });
     const tit = v === null ? '⏱ Se acabó el tiempo.' : ok ? (C.bien ? C.bien(x, bien) : '¡Correcto!') : (C.mal ? C.mal(x, malos) : 'No es esa.');
     $('#ap-fb').innerHTML = `<div class="aviso ${ok ? 'ok' : 'mal'}"><strong>${tit}</strong>${C.explicar(x, ok)}</div><div id="jp-extra"></div><button class="btn-at" id="ap-sig" type="button">${terminado() || i + 1 >= items.length ? 'Ver resultado' : 'Siguiente →'}</button>`;

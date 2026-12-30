@@ -1,3 +1,4 @@
+import { anotar } from "./bitacora-dia.js?v=2026123001";
 // actividades.js — Actividades de repaso con valor.
 // Desde el Parcial 2 valen 15 de los 25 puntos de participación. El alumno
 // entra con su nombre y PIN, elige un tema y responde. Las preguntas que
@@ -236,6 +237,7 @@ function renderReactivoActual() {
 
 function marcarFeedback(r, correcto) {
   contestadoActual = true;
+  anotar(db, sesion, { id: 'actividad-tema-' + temaActivo, nombre: 'Actividades de aprendizaje · Tema ' + temaActivo, tema: temaActivo }, { t: r.pregunta, r: Array.isArray(r.opciones) && r.correcta !== undefined ? r.opciones[r.correcta] : '', x: r.explicacion }, correcto);
   if (correcto) { aciertos.add(r.id); correctasRonda++; if (!terminados.has(temaActivo)) guardarAvance(temaActivo); }
   actualizarBarra();
   $('act-feedback').innerHTML = `
